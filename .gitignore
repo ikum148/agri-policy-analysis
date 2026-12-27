@@ -22,6 +22,12 @@ Thumbs.db
 # 模型文件
 *.model
 *.model.state
+*.id2word
+*.npy
+*.gensim
+*.gensim.*
+data/results/corpus.mm*
+data/models/*
 
 # 暂不提交的大型数据
 data/raw/*

@@ -3,64 +3,64 @@
     "topic_id": "Topic 1",
     "keywords": [
       {
-        "word": "技术",
-        "weight": 0.008912
-      },
-      {
-        "word": "产业",
-        "weight": 0.007804
-      },
-      {
-        "word": "服务",
-        "weight": 0.007002
-      },
-      {
-        "word": "支持",
-        "weight": 0.006871
+        "word": "渔业",
+        "weight": 0.012203
       },
       {
         "word": "养殖",
-        "weight": 0.006833
+        "weight": 0.009291
       },
       {
-        "word": "推广",
-        "weight": 0.006368
+        "word": "防控",
+        "weight": 0.008252
       },
       {
-        "word": "加快",
-        "weight": 0.005905
+        "word": "水生",
+        "weight": 0.007566
+      },
+      {
+        "word": "执法",
+        "weight": 0.007413
+      },
+      {
+        "word": "保护",
+        "weight": 0.006981
+      },
+      {
+        "word": "耕地",
+        "weight": 0.006435
       },
       {
         "word": "重点",
-        "weight": 0.004776
+        "weight": 0.006189
       },
       {
-        "word": "绿色",
-        "weight": 0.00465
+        "word": "生物",
+        "weight": 0.005209
       },
       {
-        "word": "模式",
-        "weight": 0.00463
+        "word": "安全",
+        "weight": 0.005121
       },
       {
-        "word": "农民",
-        "weight": 0.004344
+        "word": "水产",
+        "weight": 0.00497
       },
       {
-        "word": "创新",
-        "weight": 0.004091
+        "word": "放流",
+        "weight": 0.004813
       },
       {
-        "word": "农产品",
-        "weight": 0.003959
+        "word": "技术",
+        "weight": 0.004661
       },
       {
-        "word": "新",
-        "weight": 0.003876
+        "word": "指导",
+        "weight": 0.004584
       },
       {
-        "word": "乡村",
-        "weight": 0.003849
+        "word": "生态",
+        "weight": 0.004521
       }
     ]
   },
@@ -68,64 +68,64 @@
     "topic_id": "Topic 2",
     "keywords": [
       {
-        "word": "乡村",
-        "weight": 0.011131
+        "word": "执法",
+        "weight": 0.021393
       },
       {
-        "word": "农民",
-        "weight": 0.010674
+        "word": "渔政",
+        "weight": 0.013341
       },
       {
-        "word": "服务",
-        "weight": 0.010425
+        "word": "捕捞",
+        "weight": 0.010926
       },
       {
-        "word": "主体",
-        "weight": 0.009719
+        "word": "渔业",
+        "weight": 0.01065
       },
       {
-        "word": "秸秆",
-        "weight": 0.008942
+        "word": "渔船",
+        "weight": 0.010196
       },
       {
-        "word": "经营",
-        "weight": 0.007084
+        "word": "监管",
+        "weight": 0.006858
       },
       {
-        "word": "文化",
-        "weight": 0.007046
+        "word": "行动",
+        "weight": 0.00675
       },
       {
-        "word": "合作社",
-        "weight": 0.006434
+        "word": "重点",
+        "weight": 0.00644
       },
       {
-        "word": "新型",
-        "weight": 0.005177
+        "word": "船舶",
+        "weight": 0.006369
       },
       {
-        "word": "家庭",
-        "weight": 0.005142
+        "word": "作业",
+        "weight": 0.005711
       },
       {
-        "word": "农场",
-        "weight": 0.004932
+        "word": "非法",
+        "weight": 0.005632
       },
       {
-        "word": "利用",
-        "weight": 0.004018
+        "word": "专项",
+        "weight": 0.005544
       },
       {
-        "word": "区",
-        "weight": 0.004015
+        "word": "违法",
+        "weight": 0.004965
       },
       {
-        "word": "治理",
-        "weight": 0.003976
+        "word": "行政",
+        "weight": 0.004264
       },
       {
-        "word": "案例",
-        "weight": 0.003973
+        "word": "案件",
+        "weight": 0.004192
       }
     ]
   },
@@ -133,64 +133,64 @@
     "topic_id": "Topic 3",
     "keywords": [
       {
-        "word": "执法",
-        "weight": 0.012542
-      },
-      {
-        "word": "渔业",
-        "weight": 0.011634
-      },
-      {
-        "word": "渔政",
-        "weight": 0.008816
-      },
-      {
-        "word": "捕捞",
-        "weight": 0.008615
-      },
-      {
-        "word": "渔船",
-        "weight": 0.008267
-      },
-      {
-        "word": "监管",
-        "weight": 0.006536
-      },
-      {
-        "word": "行动",
-        "weight": 0.006177
-      },
-      {
-        "word": "安全",
-        "weight": 0.00611
-      },
-      {
-        "word": "重点",
-        "weight": 0.00513
-      },
-      {
         "word": "兽药",
-        "weight": 0.00495
+        "weight": 0.011547
       },
       {
-        "word": "使用",
-        "weight": 0.00468
+        "word": "动物",
+        "weight": 0.011388
       },
       {
-        "word": "专项",
-        "weight": 0.004532
+        "word": "农药",
+        "weight": 0.010189
       },
       {
-        "word": "水生",
-        "weight": 0.004463
+        "word": "秸秆",
+        "weight": 0.009454
       },
       {
-        "word": "非法",
-        "weight": 0.004415
+        "word": "畜禽",
+        "weight": 0.008594
+      },
+      {
+        "word": "技术",
+        "weight": 0.008446
+      },
+      {
+        "word": "质量",
+        "weight": 0.008173
+      },
+      {
+        "word": "经营",
+        "weight": 0.00797
+      },
+      {
+        "word": "产品",
+        "weight": 0.007777
+      },
+      {
+        "word": "检疫",
+        "weight": 0.006799
+      },
+      {
+        "word": "企业",
+        "weight": 0.006723
       },
       {
         "word": "农资",
-        "weight": 0.004387
+        "weight": 0.006479
+      },
+      {
+        "word": "养殖",
+        "weight": 0.006027
+      },
+      {
+        "word": "机构",
+        "weight": 0.005556
+      },
+      {
+        "word": "使用",
+        "weight": 0.005357
       }
     ]
   },
@@ -198,64 +198,64 @@
     "topic_id": "Topic 4",
     "keywords": [
       {
-        "word": "农产品",
-        "weight": 0.010612
-      },
-      {
-        "word": "设施",
-        "weight": 0.009172
-      },
-      {
-        "word": "品牌",
-        "weight": 0.009115
-      },
-      {
-        "word": "支持",
-        "weight": 0.00717
-      },
-      {
         "word": "乡村",
-        "weight": 0.006378
-      },
-      {
-        "word": "防控",
-        "weight": 0.006303
+        "weight": 0.014215
       },
       {
         "word": "产业",
-        "weight": 0.005957
+        "weight": 0.011586
       },
       {
-        "word": "项目",
-        "weight": 0.00589
+        "word": "农民",
+        "weight": 0.008837
       },
       {
-        "word": "重点",
-        "weight": 0.005875
+        "word": "农产品",
+        "weight": 0.007962
       },
       {
-        "word": "创业",
-        "weight": 0.005409
+        "word": "支持",
+        "weight": 0.007924
       },
       {
-        "word": "创新",
-        "weight": 0.005186
+        "word": "技术",
+        "weight": 0.007103
       },
       {
         "word": "服务",
-        "weight": 0.005052
+        "weight": 0.007033
       },
       {
-        "word": "发生",
-        "weight": 0.004411
+        "word": "推广",
+        "weight": 0.006656
       },
       {
-        "word": "一批",
-        "weight": 0.004301
+        "word": "创新",
+        "weight": 0.006523
       },
       {
-        "word": "主体",
-        "weight": 0.00401
+        "word": "培育",
+        "weight": 0.006483
+      },
+      {
+        "word": "品牌",
+        "weight": 0.006423
+      },
+      {
+        "word": "文化",
+        "weight": 0.006308
+      },
+      {
+        "word": "重点",
+        "weight": 0.00557
+      },
+      {
+        "word": "资源",
+        "weight": 0.005228
+      },
+      {
+        "word": "绿色",
+        "weight": 0.004832
       }
     ]
   },
@@ -263,64 +263,64 @@
     "topic_id": "Topic 5",
     "keywords": [
       {
-        "word": "执法",
-        "weight": 0.016479
+        "word": "服务",
+        "weight": 0.019247
       },
       {
-        "word": "行政",
-        "weight": 0.009037
-      },
-      {
-        "word": "农药",
-        "weight": 0.008589
+        "word": "主体",
+        "weight": 0.015057
       },
       {
         "word": "经营",
-        "weight": 0.008038
+        "weight": 0.012371
       },
       {
-        "word": "种业",
-        "weight": 0.006204
+        "word": "合作社",
+        "weight": 0.009085
       },
       {
-        "word": "机构",
-        "weight": 0.006137
+        "word": "新型",
+        "weight": 0.008218
       },
       {
-        "word": "品种",
-        "weight": 0.006131
+        "word": "农民",
+        "weight": 0.007359
       },
       {
-        "word": "综合",
-        "weight": 0.006017
+        "word": "家庭",
+        "weight": 0.006629
       },
       {
-        "word": "种子",
-        "weight": 0.005876
+        "word": "农场",
+        "weight": 0.006484
       },
       {
-        "word": "兽药",
-        "weight": 0.004904
+        "word": "设施",
+        "weight": 0.006425
       },
       {
-        "word": "渔政",
-        "weight": 0.004879
+        "word": "项目",
+        "weight": 0.00633
       },
       {
-        "word": "企业",
-        "weight": 0.004722
+        "word": "农产品",
+        "weight": 0.00575
       },
       {
-        "word": "依法",
-        "weight": 0.004392
+        "word": "支持",
+        "weight": 0.005408
       },
       {
-        "word": "人员",
-        "weight": 0.004362
+        "word": "创新",
+        "weight": 0.005294
       },
       {
-        "word": "规定",
-        "weight": 0.004327
+        "word": "专业",
+        "weight": 0.005063
+      },
+      {
+        "word": "信息",
+        "weight": 0.004842
       }
     ]
   }

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 1 年度热度迷你趋势线 · 农业政策文本挖掘分析平台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 20px 48px; background:#f4f1e8; color:#1b2b26;
+         font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; }
+  .shell { max-width:1080px; margin:0 auto; background:#fff; border:1px solid #e5ebe5;
+           border-radius:22px; padding:30px 32px 24px; box-shadow:0 18px 50px rgba(18,60,50,.07); }
+  .kicker { margin:0 0 6px; color:#a5721a; font-size:11px; font-weight:700; letter-spacing:.18em; }
+  h1 { margin:0 0 6px; font-size:24px; color:#123d32; letter-spacing:.01em; }
+  .sub { margin:0 0 14px; color:#6b7b74; font-size:13px; }
+  .chart { width:100%; }
+  .foot { margin-top:14px; padding-top:12px; border-top:1px dashed #e1e9e1; color:#8a9891; font-size:12px; }
+  .foot a { color:#1b6b58; text-decoration:none; }
+  @media (max-width:640px) { body { padding:14px 10px; } .shell { padding:20px 14px; border-radius:16px; } h1 { font-size:20px; } }
+</style>
+<!-- 离线加载本地 ECharts 内核与词云扩展：先于 pyecharts 生成的图表脚本执行 -->
+<script src="../../../app/assets/vendor/echarts.min.js"></script>
+<script src="../../../app/assets/vendor/echarts-wordcloud.min.js"></script>
+</head>
+<body>
+<main class="shell">
+  <p class="kicker">AGRIPOLICY INTELLIGENCE · PYECHARTS</p>
+  <h1>Topic 1 年度热度迷你趋势线</h1>
+  <p class="sub">年度平均主题概率（%）的迷你趋势线，用于创业赛道卡片。</p>
+  <div class="chart"><div id="406969fed1cd42c0b64cbcc7ea32f6fc" class="chart-container" style="width:180px; height:68px; "></div>
+    <script>
+        var chart_406969fed1cd42c0b64cbcc7ea32f6fc = echarts.init(
+            document.getElementById('406969fed1cd42c0b64cbcc7ea32f6fc'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_406969fed1cd42c0b64cbcc7ea32f6fc = {
+    "backgroundColor": "transparent",
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 600,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "line",
+            "name": "\u5e74\u5ea6\u5e73\u5747\u4e3b\u9898\u6982\u7387",
+            "connectNulls": false,
+            "xAxisIndex": 0,
+            "symbol": "circle",
+            "symbolSize": 3.5,
+            "showSymbol": true,
+            "smooth": false,
+            "clip": true,
+            "step": false,
+            "stackStrategy": "samesign",
+            "data": [
+                [
+                    "2020",
+                    15.29
+                ],
+                [
+                    "2021",
+                    11.1
+                ],
+                [
+                    "2022",
+                    15.88
+                ],
+                [
+                    "2023",
+                    19.54
+                ],
+                [
+                    "2024",
+                    16.85
+                ],
+                [
+                    "2025",
+                    3.16
+                ]
+            ],
+            "hoverAnimation": true,
+            "label": {
+                "show": false,
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "logBase": 10,
+            "seriesLayoutBy": "column",
+            "lineStyle": {
+                "show": false,
+                "width": 1.8,
+                "color": "#3F8578"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "itemStyle": {
+                "color": "#3F8578",
+                "borderColor": "#FFFFFF",
+                "borderWidth": 1
+            },
+            "zlevel": 0,
+            "z": 0
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u5e74\u5ea6\u5e73\u5747\u4e3b\u9898\u6982\u7387"
+            ],
+            "selected": {},
+            "show": false,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "axis",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": true,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "formatter": function(params){var p=Array.isArray(params)?params[0]:params;var raw=Array.isArray(p.value)?p.value[p.value.length-1]:p.value;return p.axisValue+' \u5e74\uff1a'+Number(raw).toFixed(2)+'%';},
+        "textStyle": {
+            "color": "#FFFFFF",
+            "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+            "fontSize": 11.5,
+            "richInheritPlainLabel": true
+        },
+        "backgroundColor": "#1F2D2A",
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "type": "category",
+            "show": false,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "axisLine": {
+                "show": false,
+                "onZero": true,
+                "onZeroAxisIndex": 0
+            },
+            "axisTick": {
+                "show": false,
+                "alignWithLabel": false,
+                "inside": false
+            },
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "boundaryGap": false,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": false,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "type": "value",
+            "show": false,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "min": 1.2,
+            "max": 21.5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": false,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "color": [
+        "#3F8578"
+    ],
+    "title": [
+        {
+            "show": true,
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ],
+    "grid": {
+        "show": false,
+        "left": 3,
+        "right": 5,
+        "top": 6,
+        "bottom": 4,
+        "containLabel": false
+    }
+};
+        chart_406969fed1cd42c0b64cbcc7ea32f6fc.setOption(option_406969fed1cd42c0b64cbcc7ea32f6fc);
+    </script></div>
+  <p class="foot">数据来源：农业农村部官网公开政策文本（2020—2025，295 篇） · 图表由农业政策文本挖掘分析平台（Flask + pyecharts）的同一套构建器直接导出，不重新训练模型。</p>
+</main>
+</body>
+</html>

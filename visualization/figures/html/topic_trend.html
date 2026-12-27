@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>近期上升最快主题（T3、T2）与参照主题折线图 · 农业政策文本挖掘分析平台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 20px 48px; background:#f4f1e8; color:#1b2b26;
+         font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; }
+  .shell { max-width:1080px; margin:0 auto; background:#fff; border:1px solid #e5ebe5;
+           border-radius:22px; padding:30px 32px 24px; box-shadow:0 18px 50px rgba(18,60,50,.07); }
+  .kicker { margin:0 0 6px; color:#a5721a; font-size:11px; font-weight:700; letter-spacing:.18em; }
+  h1 { margin:0 0 6px; font-size:24px; color:#123d32; letter-spacing:.01em; }
+  .sub { margin:0 0 14px; color:#6b7b74; font-size:13px; }
+  .chart { width:100%; }
+  .foot { margin-top:14px; padding-top:12px; border-top:1px dashed #e1e9e1; color:#8a9891; font-size:12px; }
+  .foot a { color:#1b6b58; text-decoration:none; }
+  @media (max-width:640px) { body { padding:14px 10px; } .shell { padding:20px 14px; border-radius:16px; } h1 { font-size:20px; } }
+</style>
+<!-- 离线加载本地 ECharts 内核与词云扩展：先于 pyecharts 生成的图表脚本执行 -->
+<script src="../../../app/assets/vendor/echarts.min.js"></script>
+<script src="../../../app/assets/vendor/echarts-wordcloud.min.js"></script>
+</head>
+<body>
+<main class="shell">
+  <p class="kicker">AGRIPOLICY INTELLIGENCE · PYECHARTS</p>
+  <h1>近期上升最快主题（T3、T2）与参照主题折线图</h1>
+  <p class="sub">按近期动能（2023—2025 年度平均概率的线性斜率）排序，高亮 T3 兽药农药监管与畜禽质量安全、T2 渔政执法与渔船安全监管；全区间斜率同向作为稳健性校验，其余主题为参照。</p>
+  <div class="chart"><div id="dd0c2406828d4c2997255ed0c120c855" class="chart-container" style="width:100%; height:396px; "></div>
+    <script>
+        var chart_dd0c2406828d4c2997255ed0c120c855 = echarts.init(
+            document.getElementById('dd0c2406828d4c2997255ed0c120c855'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_dd0c2406828d4c2997255ed0c120c855 = {
+    "backgroundColor": "transparent",
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 600,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "line",
+            "name": "T3 \u517d\u836f\u519c\u836f\u4e0e\u755c\u79bd\u8d28\u91cf\u5b89\u5168\uff08\u5347\uff09",
+            "connectNulls": false,
+            "xAxisIndex": 0,
+            "symbol": "circle",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "smooth": false,
+            "clip": true,
+            "step": false,
+            "stackStrategy": "samesign",
+            "data": [
+                [
+                    "2020",
+                    17.24
+                ],
+                [
+                    "2021",
+                    21.12
+                ],
+                [
+                    "2022",
+                    9.94
+                ],
+                [
+                    "2023",
+                    14.17
+                ],
+                [
+                    "2024",
+                    21.61
+                ],
+                [
+                    "2025",
+                    31.7
+                ]
+            ],
+            "hoverAnimation": true,
+            "label": {
+                "show": false,
+                "position": "top",
+                "color": "#315D7A",
+                "distance": 8,
+                "margin": 8,
+                "fontSize": 11,
+                "fontWeight": "bold",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "formatter": function(p){if(p.dataIndex===0)return '';var v=Array.isArray(p.value)?p.value[p.value.length-1]:p.value;return Number(v).toFixed(1)+'%';},
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "logBase": 10,
+            "seriesLayoutBy": "column",
+            "lineStyle": {
+                "show": false,
+                "width": 2.8,
+                "type": "solid",
+                "color": "#3F6F8F"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "tooltip": {
+                "show": true,
+                "trigger": "item",
+                "triggerOn": "mousemove|click",
+                "axisPointer": {
+                    "type": "line"
+                },
+                "showContent": true,
+                "alwaysShowContent": false,
+                "showDelay": 0,
+                "hideDelay": 100,
+                "enterable": false,
+                "confine": false,
+                "appendToBody": false,
+                "transitionDuration": 0.4,
+                "displayTransition": true,
+                "textStyle": {
+                    "fontSize": 14,
+                    "richInheritPlainLabel": true
+                },
+                "borderWidth": 0,
+                "padding": 5,
+                "order": "seriesAsc"
+            },
+            "itemStyle": {
+                "color": "#3F6F8F",
+                "borderColor": "#3F6F8F",
+                "borderWidth": 2
+            },
+            "zlevel": 0,
+            "z": 10
+        },
+        {
+            "type": "line",
+            "name": "T2 \u6e14\u653f\u6267\u6cd5\u4e0e\u6e14\u8239\u76d1\u7ba1\uff08\u5347\uff09",
+            "connectNulls": false,
+            "xAxisIndex": 0,
+            "symbol": "circle",
+            "symbolSize": 7,
+            "showSymbol": true,
+            "smooth": false,
+            "clip": true,
+            "step": false,
+            "stackStrategy": "samesign",
+            "data": [
+                [
+                    "2020",
+                    13.15
+                ],
+                [
+                    "2021",
+                    16.86
+                ],
+                [
+                    "2022",
+                    13.28
+                ],
+                [
+                    "2023",
+                    18.12
+                ],
+                [
+                    "2024",
+                    19.13
+                ],
+                [
+                    "2025",
+                    23.21
+                ]
+            ],
+            "hoverAnimation": true,
+            "label": {
+                "show": false,
+                "position": "top",
+                "color": "#8B6226",
+                "distance": 8,
+                "margin": 8,
+                "fontSize": 11,
+                "fontWeight": "bold",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "formatter": function(p){if(p.dataIndex===0)return '';var v=Array.isArray(p.value)?p.value[p.value.length-1]:p.value;return Number(v).toFixed(1)+'%';},
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "logBase": 10,
+            "seriesLayoutBy": "column",
+            "lineStyle": {
+                "show": false,
+                "width": 2.8,
+                "type": "solid",
+                "color": "#A87936"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "tooltip": {
+                "show": true,
+                "trigger": "item",
+                "triggerOn": "mousemove|click",
+                "axisPointer": {
+                    "type": "line"
+                },
+                "showContent": true,
+                "alwaysShowContent": false,
+                "showDelay": 0,
+                "hideDelay": 100,
+                "enterable": false,
+                "confine": false,
+                "appendToBody": false,
+                "transitionDuration": 0.4,
+                "displayTransition": true,
+                "textStyle": {
+                    "fontSize": 14,
+                    "richInheritPlainLabel": true
+                },
+                "borderWidth": 0,
+                "padding": 5,
+                "order": "seriesAsc"
+            },
+            "itemStyle": {
+                "color": "#A87936",
+                "borderColor": "#A87936",
+                "borderWidth": 2
+            },
+            "zlevel": 0,
+            "z": 10
+        },
+        {
+            "type": "line",
+            "name": "T1 \u6e14\u4e1a\u53d1\u5c55\u4e0e\u751f\u7269\u5b89\u5168\uff08\u53c2\u7167\uff09",
+            "connectNulls": false,
+            "xAxisIndex": 0,
+            "symbol": "emptyCircle",
+            "symbolSize": 5,
+            "showSymbol": true,
+            "smooth": false,
+            "clip": true,
+            "step": false,
+            "stackStrategy": "samesign",
+            "data": [
+                [
+                    "2020",
+                    15.29
+                ],
+                [
+                    "2021",
+                    11.1
+                ],
+                [
+                    "2022",
+                    15.88
+                ],
+                [
+                    "2023",
+                    19.54
+                ],
+                [
+                    "2024",
+                    16.85
+                ],
+                [
+                    "2025",
+                    3.16
+                ]
+            ],
+            "hoverAnimation": true,
+            "label": {
+                "show": false,
+                "position": "top",
+                "color": "#687873",
+                "distance": 8,
+                "margin": 8,
+                "fontSize": 11,
+                "fontWeight": "bold",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "formatter": function(p){if(p.dataIndex===0)return '';var v=Array.isArray(p.value)?p.value[p.value.length-1]:p.value;return Number(v).toFixed(1)+'%';},
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "logBase": 10,
+            "seriesLayoutBy": "column",
+            "lineStyle": {
+                "show": false,
+                "width": 1.6,
+                "type": "dashed",
+                "color": "#A6C9BF"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "tooltip": {
+                "show": true,
+                "trigger": "item",
+                "triggerOn": "mousemove|click",
+                "axisPointer": {
+                    "type": "line"
+                },
+                "showContent": true,
+                "alwaysShowContent": false,
+                "showDelay": 0,
+                "hideDelay": 100,
+                "enterable": false,
+                "confine": false,
+                "appendToBody": false,
+                "transitionDuration": 0.4,
+                "displayTransition": true,
+                "textStyle": {
+                    "fontSize": 14,
+                    "richInheritPlainLabel": true
+                },
+                "borderWidth": 0,
+                "padding": 5,
+                "order": "seriesAsc"
+            },
+            "itemStyle": {
+                "color": "#FFFFFF",
+                "borderColor": "#A6C9BF",
+                "borderWidth": 1.5
+            },
+            "zlevel": 0,
+            "z": 2
+        },
+        {
+            "type": "line",
+            "name": "T4 \u4e61\u6751\u4ea7\u4e1a\u4e0e\u54c1\u724c\u57f9\u80b2\uff08\u53c2\u7167\uff09",
+            "connectNulls": false,
+            "xAxisIndex": 0,
+            "symbol": "emptyCircle",
+            "symbolSize": 5,
+            "showSymbol": true,
+            "smooth": false,
+            "clip": true,
+            "step": false,
+            "stackStrategy": "samesign",
+            "data": [
+                [
+                    "2020",
+                    37.09
+                ],
+                [
+                    "2021",
+                    27.56
+                ],
+                [
+                    "2022",
+                    37.66
+                ],
+                [
+                    "2023",
+                    28.46
+                ],
+                [
+                    "2024",
+                    26.21
+                ],
+                [
+                    "2025",
+                    26.05
+                ]
+            ],
+            "hoverAnimation": true,
+            "label": {
+                "show": false,
+                "position": "top",
+                "color": "#687873",
+                "distance": 8,
+                "margin": 8,
+                "fontSize": 11,
+                "fontWeight": "bold",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "formatter": function(p){if(p.dataIndex===0)return '';var v=Array.isArray(p.value)?p.value[p.value.length-1]:p.value;return Number(v).toFixed(1)+'%';},
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "logBase": 10,
+            "seriesLayoutBy": "column",
+            "lineStyle": {
+                "show": false,
+                "width": 1.6,
+                "type": "dashed",
+                "color": "#CEBFD3"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "tooltip": {
+                "show": true,
+                "trigger": "item",
+                "triggerOn": "mousemove|click",
+                "axisPointer": {
+                    "type": "line"
+                },
+                "showContent": true,
+                "alwaysShowContent": false,
+                "showDelay": 0,
+                "hideDelay": 100,
+                "enterable": false,
+                "confine": false,
+                "appendToBody": false,
+                "transitionDuration": 0.4,
+                "displayTransition": true,
+                "textStyle": {
+                    "fontSize": 14,
+                    "richInheritPlainLabel": true
+                },
+                "borderWidth": 0,
+                "padding": 5,
+                "order": "seriesAsc"
+            },
+            "itemStyle": {
+                "color": "#FFFFFF",
+                "borderColor": "#CEBFD3",
+                "borderWidth": 1.5
+            },
+            "zlevel": 0,
+            "z": 2
+        },
+        {
+            "type": "line",
+            "name": "T5 \u7ecf\u8425\u4e3b\u4f53\u4e0e\u519c\u4e1a\u793e\u4f1a\u5316\u670d\u52a1\uff08\u53c2\u7167\uff09",
+            "connectNulls": false,
+            "xAxisIndex": 0,
+            "symbol": "emptyCircle",
+            "symbolSize": 5,
+            "showSymbol": true,
+            "smooth": false,
+            "clip": true,
+            "step": false,
+            "stackStrategy": "samesign",
+            "data": [
+                [
+                    "2020",
+                    17.23
+                ],
+                [
+                    "2021",
+                    23.37
+                ],
+                [
+                    "2022",
+                    23.24
+                ],
+                [
+                    "2023",
+                    19.7
+                ],
+                [
+                    "2024",
+                    16.2
+                ],
+                [
+                    "2025",
+                    15.88
+                ]
+            ],
+            "hoverAnimation": true,
+            "label": {
+                "show": false,
+                "position": "top",
+                "color": "#687873",
+                "distance": 8,
+                "margin": 8,
+                "fontSize": 11,
+                "fontWeight": "bold",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "formatter": function(p){if(p.dataIndex===0)return '';var v=Array.isArray(p.value)?p.value[p.value.length-1]:p.value;return Number(v).toFixed(1)+'%';},
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "logBase": 10,
+            "seriesLayoutBy": "column",
+            "lineStyle": {
+                "show": false,
+                "width": 1.6,
+                "type": "dashed",
+                "color": "#C7CEB1"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "tooltip": {
+                "show": true,
+                "trigger": "item",
+                "triggerOn": "mousemove|click",
+                "axisPointer": {
+                    "type": "line"
+                },
+                "showContent": true,
+                "alwaysShowContent": false,
+                "showDelay": 0,
+                "hideDelay": 100,
+                "enterable": false,
+                "confine": false,
+                "appendToBody": false,
+                "transitionDuration": 0.4,
+                "displayTransition": true,
+                "textStyle": {
+                    "fontSize": 14,
+                    "richInheritPlainLabel": true
+                },
+                "borderWidth": 0,
+                "padding": 5,
+                "order": "seriesAsc"
+            },
+            "itemStyle": {
+                "color": "#FFFFFF",
+                "borderColor": "#C7CEB1",
+                "borderWidth": 1.5
+            },
+            "zlevel": 0,
+            "z": 2
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "T3 \u517d\u836f\u519c\u836f\u4e0e\u755c\u79bd\u8d28\u91cf\u5b89\u5168\uff08\u5347\uff09",
+                "T2 \u6e14\u653f\u6267\u6cd5\u4e0e\u6e14\u8239\u76d1\u7ba1\uff08\u5347\uff09",
+                "T1 \u6e14\u4e1a\u53d1\u5c55\u4e0e\u751f\u7269\u5b89\u5168\uff08\u53c2\u7167\uff09",
+                "T4 \u4e61\u6751\u4ea7\u4e1a\u4e0e\u54c1\u724c\u57f9\u80b2\uff08\u53c2\u7167\uff09",
+                "T5 \u7ecf\u8425\u4e3b\u4f53\u4e0e\u519c\u4e1a\u793e\u4f1a\u5316\u670d\u52a1\uff08\u53c2\u7167\uff09"
+            ],
+            "selected": {},
+            "show": true,
+            "left": "center",
+            "top": "0px",
+            "padding": 5,
+            "itemGap": 14,
+            "itemWidth": 17,
+            "itemHeight": 9,
+            "inactiveColor": "#BFC8C3",
+            "textStyle": {
+                "color": "#2F403A",
+                "fontWeight": "normal",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "fontSize": 11.2,
+                "richInheritPlainLabel": true
+            },
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "axis",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "formatter": function(params){var list=Array.isArray(params)?params:[params];var first=list[0]||{};var title=first.axisValue||first.name||'';var out='<b>'+title+' \u5e74 \u00b7 \u5e74\u5ea6\u5e73\u5747\u4e3b\u9898\u6982\u7387</b>';list.forEach(function(p){var raw=Array.isArray(p.value)?p.value[p.value.length-1]:p.value;out+='<br/>'+p.marker+p.seriesName+'\uff1a<b>'+Number(raw).toFixed(2)+'%</b>';});return out;},
+        "textStyle": {
+            "color": "#FFFFFF",
+            "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+            "fontSize": 12,
+            "richInheritPlainLabel": true
+        },
+        "backgroundColor": "#1F2D2A",
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "type": "category",
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "axisLine": {
+                "show": true,
+                "onZero": true,
+                "onZeroAxisIndex": 0,
+                "lineStyle": {
+                    "show": false,
+                    "width": 1,
+                    "color": "#C9D1CC"
+                }
+            },
+            "axisTick": {
+                "show": false,
+                "alignWithLabel": false,
+                "inside": false
+            },
+            "axisLabel": {
+                "show": true,
+                "color": "#2F403A",
+                "margin": 12,
+                "fontSize": 12.5,
+                "fontWeight": "bold",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": false,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "type": "value",
+            "name": "\u5e74\u5ea6\u5e73\u5747\u4e3b\u9898\u6982\u7387\uff08%\uff09",
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 16,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "interval": 5,
+            "nameTextStyle": {
+                "color": "#687873",
+                "fontWeight": "normal",
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "fontSize": 12,
+                "richInheritPlainLabel": true
+            },
+            "axisLine": {
+                "show": false,
+                "onZero": true,
+                "onZeroAxisIndex": 0
+            },
+            "axisTick": {
+                "show": false,
+                "alignWithLabel": false,
+                "inside": false
+            },
+            "axisLabel": {
+                "show": true,
+                "color": "#687873",
+                "margin": 8,
+                "fontSize": 11.5,
+                "fontFamily": "\"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif",
+                "formatter": function(v){return v+'%';},
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "min": 0,
+            "max": 40,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false,
+                    "width": 1,
+                    "type": "dashed",
+                    "color": "#E3E8E4"
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "color": [
+        "#3F6F8F",
+        "#A87936",
+        "#A6C9BF",
+        "#CEBFD3",
+        "#C7CEB1"
+    ],
+    "title": [
+        {
+            "show": true,
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ],
+    "grid": {
+        "show": false,
+        "left": 68,
+        "right": 38,
+        "top": 70,
+        "bottom": 36,
+        "containLabel": false
+    }
+};
+        chart_dd0c2406828d4c2997255ed0c120c855.setOption(option_dd0c2406828d4c2997255ed0c120c855);
+            window.addEventListener('resize', function(){
+                chart_dd0c2406828d4c2997255ed0c120c855.resize();
+            })
+    </script></div>
+  <p class="foot">数据来源：农业农村部官网公开政策文本（2020—2025，295 篇） · 图表由农业政策文本挖掘分析平台（Flask + pyecharts）的同一套构建器直接导出，不重新训练模型。</p>
+</main>
+</body>
+</html>
