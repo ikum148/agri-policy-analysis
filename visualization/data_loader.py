@@ -37,6 +37,10 @@ LDA_TOPICS_PATH = RESULTS_DIR / "lda_topics.json"
 DOC_TOPIC_PATH = RESULTS_DIR / "doc_topic_distribution.csv"
 EXPERIMENT_PATH = PROJECT_ROOT / "experiments" / "lda_experiments.csv"
 STABILITY_PATH = PROJECT_ROOT / "experiments" / "lda_stability_check.csv"
+STRENGTH_PATH = RESULTS_DIR / "yearly_topic_strength.csv"
+SHARE_PATH = RESULTS_DIR / "yearly_topic_share.csv"
+LONG_PATH = RESULTS_DIR / "topic_evolution.csv"
+DOMINANT_PATH = RESULTS_DIR / "doc_dominant_topic.csv"
 
 TOP_N_WORDS = 30
 TOP_N_CLOUD = 100
@@ -254,6 +258,10 @@ def load_dashboard_data() -> dict[str, Any]:
         "q3": float(lengths.quantile(0.75)),
         "skew": float(lengths.skew()),
         "hist": length_hist,
+        "hist_by_year": {
+            int(year): [int(((group["char_len"] >= low) & (group["char_len"] < high)).sum()) for low, high, _ in bins]
+            for year, group in cleaned.groupby("year")
+        },
         "by_year": {
             int(year): {
                 "count": int(len(group)),
@@ -367,6 +375,35 @@ def load_dashboard_data() -> dict[str, Any]:
     probs = doc_topics[topic_ids].to_numpy(dtype=float)
     yearly = _derive_yearly_topics(doc_topics, topic_ids)
     yearly["max_prob_sum_error"] = float(np.max(np.abs(probs.sum(axis=1) - 1.0)))
+    # ---- 读取成员B程序重新生成的年度主题演变四表，并做一致性校验 ----
+    strength_df = _read_csv(STRENGTH_PATH).set_index("year")
+    share_df = _read_csv(SHARE_PATH).set_index("year")
+    long_df = _read_csv(LONG_PATH)
+    dom_df = _read_csv(DOMINANT_PATH)
+    derived_mean = doc_topics.groupby("year")[topic_ids].mean().reindex(years)
+    dom_idx = probs.argmax(axis=1)
+    derived_share = np.array([[float(((doc_topics["year"].to_numpy() == y) & (dom_idx == k)).sum()) / int((doc_topics["year"] == y).sum()) for k in range(len(topic_ids))] for y in years])
+    if float(np.abs(strength_df.loc[years, topic_ids].to_numpy(float) - derived_mean.to_numpy(float)).max()) > 2e-6:
+        raise ValueError("yearly_topic_strength.csv 与当前 doc_topic_distribution.csv 不一致")
+    if float(np.abs(share_df.loc[years, topic_ids].to_numpy(float) - derived_share).max()) > 2e-6:
+        raise ValueError("yearly_topic_share.csv 与当前 doc_topic_distribution.csv 不一致")
+    if len(long_df) != len(years) * len(topic_ids) or len(dom_df) != len(doc_topics):
+        raise ValueError("主题演变长表或逐篇主导主题表行数不符合预期")
+    if dom_df["id"].astype(int).tolist() != doc_topics["id"].astype(int).tolist():
+        raise ValueError("doc_dominant_topic.csv 与 doc_topic_distribution.csv id 顺序不一致")
+    expected_dom_topic = [topic_ids[i] for i in dom_idx]
+    if dom_df["dominant_topic"].astype(str).tolist() != expected_dom_topic:
+        raise ValueError("doc_dominant_topic.csv 主导主题与当前模型 argmax 不一致")
+    if float(np.abs(dom_df["dominant_prob"].to_numpy(float) - probs.max(axis=1)).max()) > 1e-6:
+        raise ValueError("doc_dominant_topic.csv 主导概率与当前模型不一致")
+    yearly["strength_pct"] = {tid: [float(v * 100.0) for v in strength_df.loc[years, tid].tolist()] for tid in topic_ids}
+    yearly["dominant_share_pct"] = {tid: [float(v * 100.0) for v in share_df.loc[years, tid].tolist()] for tid in topic_ids}
+    evolution_tables = {
+        "strength": [{"year": int(y), **{tid: float(strength_df.loc[y, tid] * 100.0) for tid in topic_ids}} for y in years],
+        "share": [{"year": int(y), **{tid: float(share_df.loc[y, tid] * 100.0) for tid in topic_ids}} for y in years],
+        "long": long_df.to_dict(orient="records"),
+        "dominant_docs": dom_df.to_dict(orient="records"),
+    }
 
     kpi = {
         "total_docs": overview["total_docs"], "year_min": overview["year_min"], "year_max": overview["year_max"],
@@ -375,7 +412,7 @@ def load_dashboard_data() -> dict[str, Any]:
         "mean_len": round(length_stats["mean"]), "median_len": round(length_stats["median"]),
         "total_tokens": total_tokens, "vocab_size": word_totals["vocab_size"], "n_sources": quality["n_sources"],
     }
-    return {"kpi": kpi, "overview": overview, "words": word_totals, "lda": lda, "yearly": yearly, "topic_meta": TOPIC_META}
+    return {"kpi": kpi, "overview": overview, "words": word_totals, "lda": lda, "yearly": yearly, "topic_meta": TOPIC_META, "evolution_tables": evolution_tables}
 
 
 def export_derived_tables(data: dict[str, Any] | None = None, output_dir=RESULTS_DIR) -> list:

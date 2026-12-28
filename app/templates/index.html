@@ -8,7 +8,6 @@
   <script>document.documentElement.className += ' js';</script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F5F55'/%3E%3Cpath d='M8 24V8M8 16h16M16 24V8' stroke='%23F5F4EF' stroke-width='2'/%3E%3C/svg%3E">
-  <!-- 本地离线脚本：ECharts 5.5.1 与词云扩展，先于 pyecharts 生成的图表脚本加载 -->
   <script src="{{ url_for('vendor_asset', filename='echarts.min.js') }}"></script>
   <script src="{{ url_for('vendor_asset', filename='echarts-wordcloud.min.js') }}"></script>
 </head>
@@ -16,7 +15,6 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- ============================== 顶部导航 ============================== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="返回页面顶部">
@@ -29,13 +27,13 @@
         <a href="#topics"><span>03</span>LDA主题</a>
         <a href="#evolution"><span>04</span>年度演变</a>
         <a href="#tracks"><span>05</span>机会研判</a>
+        <a href="#policy-search"><span>06</span>原文检索</a>
       </nav>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============================== 研究标题区（无插画、扁平排版） ============================== -->
     <section class="masthead">
       <div class="container">
         <div class="masthead-grid">
@@ -75,7 +73,6 @@
       </div>
     </section>
 
-    <!-- ============================== 研究叙事路径 ============================== -->
     <section class="path-section" aria-label="研究叙事路径">
       <div class="container">
         <div class="path-head">
@@ -93,6 +90,23 @@
       </div>
     </section>
 
+    <!-- ============================== 全局年份筛选 ============================== -->
+    <div class="container filter-wrap">
+      <section class="filter-bar" aria-label="年份筛选">
+        <div class="filter-lead">
+          <span class="filter-label">年份筛选</span>
+          <strong id="yearScope">全部年份 · {{ kpi.total_docs }} 篇政策</strong>
+        </div>
+        <div class="year-chips" id="yearChips" role="group" aria-label="选择年份">
+          <button type="button" class="year-chip is-active" data-year="all" aria-pressed="true">全部年份</button>
+          {% for year in yearly.years %}
+          <button type="button" class="year-chip" data-year="{{ year }}" aria-pressed="false">{{ year }}</button>
+          {% endfor %}
+        </div>
+        <p class="filter-hint">作用于数据概况图表、主题年度切片、年度演变图与政策检索；研判表与趋势斜率仍采用全期口径。</p>
+      </section>
+    </div>
+
     <div class="container content">
       <!-- ======================= 模块一：数据概况 ======================= -->
       <section id="overview" class="module reveal" aria-labelledby="overview-title">
@@ -105,23 +119,29 @@
           <div class="figure-row two-col">
             <article class="figure">
               <header class="figure-head">
-                <h3>年度文本数量</h3>
-                <p>{{ kpi.year_label }} 年各年度入库政策文本数量 · 单位：篇</p>
+                <div>
+                  <h3>年度文本数量</h3>
+                  <p>{{ kpi.year_label }} 年各年度入库政策文本数量 · 单位：篇</p>
+                </div>
+                <a class="data-download" href="{{ url_for('chart_data', name='annual_counts') }}" data-download="annual_counts" download>下载数据</a>
               </header>
               <div class="figure-stats">
                 <span><b>{{ kpi.n_years }}</b> 个年度</span><span>年均 <b>{{ "%.1f"|format(overview.annual_mean) }}</b> 篇</span><span>年度极差 <b>{{ overview.annual_range }}</b> 篇</span><span>2025 年 <b>{{ overview.year_counts[-1].count }}</b> 篇</span>
               </div>
-              <div class="chart-box">{{ charts.annual_bar }}</div>
+              <div class="chart-box" id="chart-annual">{{ charts.annual_bar }}</div>
             </article>
             <article class="figure">
               <header class="figure-head">
-                <h3>文本长度分布</h3>
-                <p>清洗后政策正文的字符数分布 · 单位：篇</p>
+                <div>
+                  <h3>文本长度分布</h3>
+                  <p id="lengthScopeText">清洗后政策正文的字符数分布 · 全部年份 · 单位：篇</p>
+                </div>
+                <a class="data-download" href="{{ url_for('chart_data', name='length_distribution') }}" data-download="length_distribution" download>下载数据</a>
               </header>
-              <div class="figure-stats">
-                <span>均值 <b>{{ overview.length.mean|thousands }}</b> 字</span><span>中位数 <b>{{ overview.length.median|thousands }}</b> 字</span><span>最短 <b>{{ overview.length.min }}</b> 字</span><span>最长 <b>{{ overview.length.max|thousands }}</b> 字</span>
+              <div class="figure-stats" id="lengthStats">
+                <span>均值 <b id="lenMean">{{ overview.length.mean|thousands }}</b> 字</span><span>中位数 <b id="lenMedian">{{ overview.length.median|thousands }}</b> 字</span><span>最短 <b id="lenMin">{{ overview.length.min|thousands }}</b> 字</span><span>最长 <b id="lenMax">{{ overview.length.max|thousands }}</b> 字</span>
               </div>
-              <div class="chart-box">{{ charts.length_hist }}</div>
+              <div class="chart-box" id="chart-length">{{ charts.length_hist }}</div>
             </article>
           </div>
 
@@ -129,8 +149,7 @@
             <h4>数据解读</h4>
             <ul>
               <li><strong>来源与边界：</strong>{{ overview.quality.raw_rows }} 篇政策全部来自农业农村部官网（{{ overview.quality.domain }}，{{ overview.quality.n_sources }} 个发布司局），发布日期 {{ overview.quality.date_min }} 至 {{ overview.quality.date_max }}；原始、清洗、分词三个版本均为 {{ overview.quality.clean_rows }} 条，无重复标题或正文。样本尚未纳入中国政府网、地方政策，结论限定于农业农村部公开文本。</li>
-              <li><strong>年度分布：</strong>2020—2024 年每年稳定 50 篇，2025 年 45 篇，极差仅 {{ overview.annual_range }} 篇。年度结构较均衡，适合跨年比较；但 2025 年数量为入库样本量，解读年度波动仍需谨慎。</li>
-              <li><strong>篇幅特征：</strong>正文均值 {{ overview.length.mean|thousands }} 字，高于中位数 {{ overview.length.median|thousands }} 字，呈右偏长尾；3,000–4,000 字区间最集中（84 篇，28.5%）。最长文本为 2022 年《“十四五”推进农业农村现代化规划》通知（31,688 字），最短为 2025 年一份 311 字的印发通知，说明文种差异会显著影响篇幅。</li>
+              <li><strong>年度与篇幅：</strong>2020—2024 年每年 50 篇，2025 年 45 篇，年度结构较均衡，适合跨年比较。正文均值 {{ overview.length.mean|thousands }} 字，高于中位数 {{ overview.length.median|thousands }} 字，呈右偏长尾，3,000–4,000 字区间最集中；文种与附件差异会显著影响篇幅，年度波动需结合样本量谨慎解读。</li>
             </ul>
           </div>
         </div>
@@ -147,15 +166,14 @@
           <div class="figure-row two-col">
             <article class="figure">
               <header class="figure-head">
-                <h3>高频词 Top 30</h3>
-                <p>全部分词结果中的词语出现频次 · 降序 · 单位：次</p>
+                <div><h3>高频词 Top 30</h3><p>全部分词结果中的词语出现频次 · 降序 · 单位：次</p></div>
+                <a class="data-download" href="{{ url_for('chart_data', name='word_frequency') }}" download>下载数据</a>
               </header>
               <div class="chart-box">{{ charts.word_freq_bar }}</div>
             </article>
             <article class="figure">
               <header class="figure-head">
-                <h3>高频词词云</h3>
-                <p>Top {{ words.cloud|length }} 高频词 · 字号越大表示出现频次越高</p>
+                <div><h3>高频词词云</h3><p>Top {{ words.cloud|length }} 高频词 · 字号越大表示出现频次越高</p></div>
               </header>
               <div class="chart-box">{{ charts.word_cloud }}</div>
               <p class="figure-note">字号编码词频；颜色仅作视觉区分，不承载类别含义，也不改变统计口径。</p>
@@ -165,8 +183,8 @@
           <div class="figure-row two-col row-gap">
             <article class="figure">
               <header class="figure-head">
-                <h3>TF-IDF 关键词 Top 30</h3>
-                <p>全局平均 TF-IDF 权重 · 数值越高表示区分能力越强</p>
+                <div><h3>TF-IDF 关键词 Top 30</h3><p>全局平均 TF-IDF 权重 · 数值越高表示区分能力越强</p></div>
+                <a class="data-download" href="{{ url_for('chart_data', name='tfidf') }}" download>下载数据</a>
               </header>
               <div class="chart-box">{{ charts.tfidf_bar }}</div>
             </article>
@@ -174,7 +192,7 @@
             <aside class="method-note" aria-label="词频与TF-IDF对比说明">
               <p class="note-kicker">方法对照</p>
               <h3>词频回答“出现多少次”，TF-IDF 回答“区分度有多高”</h3>
-              <p class="note-intro">TF-IDF 以词频 TF 乘以逆文档频率 IDF：几乎所有政策都使用的通用词被降权，集中在部分文件中的专业词被推高。两者互为补充。</p>
+              <p class="note-intro">TF-IDF 以词频 TF 乘以逆文档频率 IDF：通用词被降权，集中在部分文件中的专业词被推高。两者互为补充。</p>
               <table class="rank-table">
                 <thead><tr><th>关键词</th><th>词频排名</th><th>TF-IDF 排名</th><th>变化</th></tr></thead>
                 <tbody>
@@ -185,16 +203,15 @@
               </table>
               <p class="specialist-label">未进入词频前 30、却被 TF-IDF 推入前 30 的专业词</p>
               <p class="specialist-list">{% for item in words.rank_comparison.specialists %}<span><b>{{ item.word }}</b> 词频 #{{ item.freq_rank }} → TF-IDF #{{ item.tfidf_rank }}</span>{% endfor %}</p>
-              <p class="note-takeaway"><strong>结论：</strong>“农业”“农村”因词频基数极高仍居两类榜单前二，但并非区分词；“执法、渔业、渔政、渔船、捕捞、兽药、品牌、合作社、文化”等专业词排名显著上升，提示政策文本的区分性信息集中在<strong>渔政执法、农业投入品与质量安全、乡村产业品牌</strong>等专业领域。</p>
+              <p class="note-takeaway"><strong>结论：</strong>“农业”“农村”因词频基数极高仍居两类榜单前二，但并非区分词；“执法、渔业、渔政、渔船、捕捞、兽药、品牌、合作社、文化”等专业词排名显著上升，区分性信息集中在<strong>渔政执法、农业投入品与质量安全、乡村产业品牌</strong>等领域。</p>
             </aside>
           </div>
 
           <div class="reading">
             <h4>关键词发现</h4>
             <ul>
-              <li><strong>“三农”底色鲜明：</strong>分词并过滤停用词后共 {{ words.total_tokens|thousands }} 个词次、{{ words.vocab_size|thousands }} 个不同词种。“农业”以 {{ words.top30[0].count|thousands }} 次居首，约为第二名“农村”（{{ words.top30[1].count|thousands }} 次）的两倍；生产、服务、执法、乡村、技术、产业等紧随其后。</li>
-              <li><strong>从高频词可以看到政策关注的结构：</strong>“执法”同时位列词频第 5、TF-IDF 第 3；“渔业”词频第 16、TF-IDF 第 8。结合逐年词表，2021 年“秸秆”以 487 次跃居年度第 3，2023 年“执法”593 次、“农药”302 次居前，2024 年“耕地”255 次、“监测”183 次、“捕捞”182 次突出，2025 年“动物”200 次、“兽药”175 次居前，为后文主题识别与演变分析提供词汇层面的线索。</li>
-              <li><strong>方法提醒：</strong>词频易受通用词和长文本影响；TF-IDF 更强调区分能力，但也受语料构成影响。接下来用 LDA 从共现结构出发，无监督地归纳政策潜在主题。</li>
+              <li><strong>“三农”底色鲜明：</strong>共 {{ words.total_tokens|thousands }} 个词次、{{ words.vocab_size|thousands }} 个不同词种。“农业”以 {{ words.top30[0].count|thousands }} 次居首，约为第二名“农村”（{{ words.top30[1].count|thousands }} 次）的两倍；生产、服务、执法、乡村、技术等紧随其后。</li>
+              <li><strong>词汇线索指向专业议题：</strong>“执法”同时位列词频第 5、TF-IDF 第 3；“渔业”词频第 16、TF-IDF 第 8；年度词表中“秸秆、执法、农药、耕地、监测、捕捞、动物、兽药”等先后突出，为后文主题识别与演变分析提供词汇证据。词频易受长文本影响，TF-IDF 强调区分能力但受语料构成影响，因此下一步用 LDA 从共现结构归纳潜在主题。</li>
             </ul>
           </div>
         </div>
@@ -205,17 +222,17 @@
         <header class="module-head">
           <p class="module-kicker"><span>模块三</span>LDA 主题建模</p>
           <h2 id="topics-title">LDA 识别出了哪些主题？</h2>
-          <p class="module-lead">以当前分词版本重新训练 Gensim LDA，比较 K = {{ lda.candidate_min }}–{{ lda.candidate_max }} 的一致性 Coherence 与困惑度 Perplexity，综合指标表现、稳健性与可解释性确定主题数，并解读各主题的代表关键词。</p>
+          <p class="module-lead">以当前分词版本重新训练 Gensim LDA，比较 K = {{ lda.candidate_min }}–{{ lda.candidate_max }} 的 Coherence 与 Perplexity，综合指标、稳健性与可解释性确定主题数，并点击切换查看每个主题的关键词结构与代表政策。</p>
         </header>
         <div class="module-body">
           <div class="eval-layout">
             <article class="figure eval-figure">
               <header class="figure-head">
-                <h3>模型评价：不同主题数的指标对比</h3>
-                <p>柱形为 Coherence（左轴，越高越好）；折线为 Perplexity（右轴，越低越好）</p>
+                <div><h3>模型评价：不同主题数的指标对比</h3><p>柱形为 Coherence（左轴，越高越好）；折线为 Perplexity（右轴，越低越好）</p></div>
+                <a class="data-download" href="{{ url_for('chart_data', name='model_evaluation') }}" download>下载数据</a>
               </header>
               <div class="chart-box">{{ charts.model_eval }}</div>
-              <p class="figure-note">口径：Coherence 为 Gensim c_v；Perplexity 由模型原始 log_perplexity 换算，Perplexity = 2<sup>−log_perplexity</sup>。数据来自 <code>experiments/lda_experiments.csv</code>。</p>
+              <p class="figure-note">口径：Coherence 为 Gensim c_v；Perplexity = 2<sup>−log_perplexity</sup>。数据来自 <code>experiments/lda_experiments.csv</code>。</p>
             </article>
 
             <aside class="model-choice" aria-label="最终主题数选择理由">
@@ -230,35 +247,72 @@
                 </dl>
               </div>
               <ol class="choice-reasons">
-                <li><strong>一致性处于第一梯队。</strong>K=5 的 Coherence 为 {{ lda.selected.coherence|fixed(4) }}，仅比单次最高 K={{ lda.best_coherence.k }}（{{ lda.best_coherence.coherence|fixed(4) }}）低 {{ lda.coherence_gap|fixed(4) }}，且明显高于 K=6、7、10。</li>
-                <li><strong>多随机种子更稳健。</strong>在 seed = {{ lda.stability_k5.seeds|join("、") }} 下，K=5 平均 Coherence 为 {{ lda.stability_k5.mean_coherence|fixed(3) }}，高于 K=8 的 {{ lda.stability_k8.mean_coherence|fixed(3) }}；K=8 仅在 seed=42 时略高，对初始化更敏感。</li>
-                <li><strong>可解释性与简约性更好。</strong>K=5 可清晰对应渔业与生物安全、渔政执法、投入品与质量安全、乡村产业品牌、经营主体与服务五个议题；K=8 虽指标略高，但出现难以命名的混合主题，参数也更多。</li>
-                <li><strong>不唯困惑度论。</strong>Perplexity 随 K 增大总体下降（K=10 最低 {{ lda.lowest_perplexity.perplexity|fixed(2) }}），但其 Coherence 仅 {{ lda.lowest_perplexity.coherence|fixed(4) }}，主题更碎；最终选择 K={{ lda.selected_k }} 是统计指标与研究可解释性的平衡。</li>
+                <li><strong>一致性处于第一梯队。</strong>K=5 的 Coherence 为 {{ lda.selected.coherence|fixed(4) }}，仅比单次最高 K={{ lda.best_coherence.k }}（{{ lda.best_coherence.coherence|fixed(4) }}）低 {{ lda.coherence_gap|fixed(4) }}。</li>
+                <li><strong>多随机种子更稳健。</strong>seed = {{ lda.stability_k5.seeds|join("、") }} 下，K=5 平均 Coherence 为 {{ lda.stability_k5.mean_coherence|fixed(3) }}，高于 K=8 的 {{ lda.stability_k8.mean_coherence|fixed(3) }}；K=8 仅在 seed=42 时略高。</li>
+                <li><strong>可解释性与简约性更好。</strong>K=5 对应渔业与生物安全、渔政执法、投入品与质量安全、乡村产业品牌、经营主体与服务五个议题；K=8 指标略高但出现难以命名的混合主题。</li>
+                <li><strong>不唯困惑度论。</strong>K=10 Perplexity 最低（{{ lda.lowest_perplexity.perplexity|fixed(2) }}），但 Coherence 仅 {{ lda.lowest_perplexity.coherence|fixed(4) }}；最终 K={{ lda.selected_k }} 是统计指标与研究可解释性的平衡。</li>
               </ol>
             </aside>
           </div>
 
           <div class="sub-head">
             <div>
-              <p class="note-kicker">3.2 主题关键词</p>
-              <h3>五个主题分别关注什么？</h3>
-              <p>每张图展示该主题下 Topic–Word 概率最高的 10 个关键词；完整结果每个主题保留 15 个关键词。</p>
+              <p class="note-kicker">3.2 主题关键词工作台</p>
+              <h3>点击主题，查看关键词权重与代表政策</h3>
+              <p>选中主题后显示该主题 Topic–Word 概率最高的 15 个关键词；右侧为该主题的年度切片与 3 篇高概率代表文档。</p>
             </div>
           </div>
-          <div class="topic-grid">
-            {% for topic in topics %}
-            <article class="topic-item" style="--tc: {{ topic.color }}; --ti: {{ topic.ink }}; --ts: {{ topic.soft }};">
-              <header class="topic-head">
-                <p class="topic-no">Topic {{ "%02d"|format(topic.number) }}{% if topic.is_rising %}<span class="topic-rise">近期上升</span>{% endif %}</p>
-                <h4>{{ topic.name }}</h4>
-                <p class="topic-tagline">{{ topic.tagline }}</p>
-              </header>
-              <div class="topic-chart">{{ charts["topic_" ~ topic.number] }}</div>
-              <p class="topic-summary">{{ topic.summary }}</p>
-            </article>
-            {% endfor %}
+          <div class="topic-explorer" id="topicExplorer">
+            <div class="topic-tabs" role="tablist" aria-label="切换 LDA 主题">
+              {% for topic in topics %}
+              <button type="button" class="topic-tab{% if topic.number == 3 %} is-active{% endif %}" role="tab" id="topic-tab-{{ topic.number }}" aria-controls="topic-panel-{{ topic.number }}" aria-selected="{{ 'true' if topic.number == 3 else 'false' }}" tabindex="{{ '0' if topic.number == 3 else '-1' }}" data-topic="{{ topic.number }}" style="--tc: {{ topic.color }}; --ti: {{ topic.ink }}; --ts: {{ topic.soft }};">
+                <span class="topic-tab-no">T0{{ topic.number }}</span>
+                <span class="topic-tab-text"><strong>{{ topic.short_name }}</strong><small>{{ topic.tagline }}</small></span>
+                <span class="topic-tab-flag{% if topic.is_rising %} is-rise{% endif %}">{{ '近期上升' if topic.is_rising else topic.story.attention }}</span>
+              </button>
+              {% endfor %}
+            </div>
+
+            <div class="topic-panels">
+              {% for topic in topics %}
+              <article class="topic-panel{% if topic.number == 3 %} is-active{% endif %}" id="topic-panel-{{ topic.number }}" role="tabpanel" aria-labelledby="topic-tab-{{ topic.number }}" data-topic-panel="{{ topic.number }}" style="--tc: {{ topic.color }}; --ti: {{ topic.ink }}; --ts: {{ topic.soft }};"{% if topic.number != 3 %} hidden{% endif %}>
+                <header class="topic-panel-head">
+                  <div>
+                    <p class="topic-panel-kicker">Topic 0{{ topic.number }} · {{ topic.tagline }}</p>
+                    <h4>{{ topic.name }}</h4>
+                  </div>
+                  <span class="topic-panel-status{% if topic.is_rising %} is-rise{% endif %}">{{ topic.story.attention }}{% if topic.is_rising %} · 近期上升{% endif %}</span>
+                </header>
+                <div class="topic-showcase">
+                  <div class="topic-keyword-area">
+                    <div class="topic-chart-head"><span>关键词权重 Top 15</span><small>横轴：主题–词概率（0–0.02+）</small></div>
+                    <div class="topic-chart" id="topic-chart-{{ topic.number }}">{{ charts["topic_" ~ topic.number] }}</div>
+                    <a class="data-download inline-download" href="{{ url_for('chart_data', name='topic_keywords', topic=topic.number) }}" data-topic-download="{{ topic.number }}" download>下载本主题关键词数据 CSV</a>
+                  </div>
+                  <aside class="topic-interpretation">
+                    <div class="topic-interpretation-block">
+                      <h5>主题解释</h5>
+                      <p>{{ topic.summary }}</p>
+                    </div>
+                    <div class="topic-slice" data-topic-slice="{{ topic.number }}">
+                      <span class="slice-label">年度切片</span>
+                      <p class="slice-value">全部年份：总体平均强度 {{ topic.trend.overall|fixed(2) }}%</p>
+                    </div>
+                    <div class="topic-reps">
+                      <h5>高概率代表文档 <small>按主导概率排序</small></h5>
+                      <ol class="rep-list">
+                        {% for r in topic.representatives %}
+                        <li><button type="button" class="rep-open js-open-policy" data-policy-id="{{ r.id }}" data-quote=""><span class="rep-prob">{{ "%.1f"|format(r.probability * 100) }}%</span><span class="rep-title">{{ r.title }}</span><span class="rep-meta">{{ r.year }}{% if r.doc_number %} · {{ r.doc_number }}{% endif %} · 查看原文</span></button></li>
+                        {% endfor %}
+                      </ol>
+                    </div>
+                  </aside>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
           </div>
-          <p class="footnote">注：关键词与权重读取自重新训练后的 <code>data/results/lda_topics.json</code>；主题名称为组员3依据关键词、高概率代表文档与年度趋势归纳的解释性命名，需经小组讨论定稿。模型训练的词典规模为 8,290 个词，参数为 seed=42、passes=10、alpha=eta='auto'。</p>
+          <p class="footnote">注：关键词与权重读取自重新训练后的 <code>data/results/lda_topics.json</code>；主题名称与解释为组员3依据关键词、高概率代表文档与年度趋势归纳的解释性命名，需经小组讨论定稿。模型词典 8,290 词，参数为 seed=42、passes=10、alpha=eta='auto'。</p>
         </div>
       </section>
 
@@ -267,25 +321,43 @@
         <header class="module-head">
           <p class="module-kicker"><span>模块四</span>年度主题演变</p>
           <h2 id="evolution-title">这些主题如何随时间变化？</h2>
-          <p class="module-lead">使用同一个最终 K=5 模型对全部 {{ yearly.doc_topic_rows }} 篇文档推断主题概率，再按年份求各主题平均概率。所有年份共用一套主题编号，避免分年建模导致的编号不可比。</p>
+          <p class="module-lead">使用同一个最终 K=5 模型对全部 {{ yearly.doc_topic_rows }} 篇文档推断主题概率，年度平均主题强度、主导文档占比与长表由同一分布派生并交叉校验；所有年份共用一套主题编号。</p>
         </header>
         <div class="module-body">
           <article class="figure full-figure">
-            <header class="figure-head">
-              <h3>年度主题热度</h3>
-              <p>单元格为 {{ kpi.year_label }} 年各主题的年度平均主题概率（%）· 颜色越深表示该年该主题的平均概率越高</p>
+            <header class="figure-head heat-head">
+              <div>
+                <h3>年度主题热度</h3>
+                <p id="heatDescription">视图：平均主题强度 · 单元格为年度平均主题概率（%），颜色越深表示强度越高</p>
+              </div>
+              <div class="heat-controls">
+                <div class="metric-switch" role="tablist" aria-label="切换热力图指标">
+                  <button type="button" class="metric-btn is-active" role="tab" aria-selected="true" data-heat-metric="strength">平均主题强度</button>
+                  <button type="button" class="metric-btn" role="tab" aria-selected="false" data-heat-metric="share">主导文档占比</button>
+                </div>
+                <a class="data-download" id="heatDownload" href="{{ url_for('chart_data', name='topic_strength') }}" download>下载当前视图数据</a>
+              </div>
             </header>
-            <div class="chart-box">{{ charts.topic_heatmap }}</div>
-            <p class="figure-note">每年 5 个主题的平均概率之和为 100%（逐文档概率和误差 &lt; {{ "%.1e"|format(yearly.max_prob_sum_error) }}）。颜色仅表示相对热度，不表示资金规模、执行力度或社会影响。</p>
+            <div class="heat-panel is-active" data-heat-panel="strength">
+              <div class="chart-box" id="chart-heat-strength">{{ charts.topic_heatmap }}</div>
+              <p class="figure-note">平均主题强度：先对每篇文档取该主题概率，再按年求平均；每年 5 个主题强度之和为 100%（舍入误差内）。颜色仅表示相对热度，不表示资金规模、执行力度或社会影响。</p>
+            </div>
+            <div class="heat-panel" data-heat-panel="share" hidden>
+              <div class="chart-box" id="chart-heat-share">{{ share_heatmap }}</div>
+              <p class="figure-note">主导文档占比：每篇文档取 5 个主题中概率最高者为主导主题，再计算各主题主导文档数占当年文档总数的比例；每年占比之和为 100%。</p>
+            </div>
           </article>
 
           <article class="figure full-figure trend-figure">
             <header class="figure-head">
-              <h3>哪些主题近期上升最快？</h3>
-              <p>按“近期动能”排序：2023—2025 年年度平均主题概率的线性回归斜率（百分点/年）</p>
+              <div>
+                <h3>哪些主题近期上升最快？</h3>
+                <p>按“近期动能”排序：2023—2025 年年度平均主题强度的线性回归斜率（百分点/年）；拖动下方时间轴可缩放年份</p>
+              </div>
+              <a class="data-download" href="{{ url_for('chart_data', name='topic_trend') }}" data-download="topic_trend" download>下载数据</a>
             </header>
             <div class="method-callout">
-              <strong>计算口径说明：</strong>旧口径直接用 2020—2025 全区间线性斜率命名“上升最快”，容易把早期一次性峰值或首尾低基数误读为持续上升。现改用<strong>最近三年（{{ yearly.recent_years|join("—") }}）的年度平均概率斜率</strong>衡量当前动能，并要求<strong>全区间（{{ yearly.years[0] }}—{{ yearly.years[-1] }}）斜率同向</strong>作为稳健性校验。两种口径下前两名一致：<strong>T{{ rising_sorted[0].number }}、T{{ rising_sorted[1].number }}</strong>；其余主题两种斜率均为负。
+              <strong>计算口径：</strong>主排序指标为<strong>最近三年（{{ yearly.recent_years|join("—") }}）的年度平均主题强度斜率</strong>，并要求<strong>全区间（{{ yearly.years[0] }}—{{ yearly.years[-1] }}）斜率同向</strong>作为稳健性校验。两种口径下前两名一致：<strong>T{{ rising_sorted[0].number }}、T{{ rising_sorted[1].number }}</strong>；其余主题两种斜率均为负。
             </div>
             <div class="rise-board">
               {% for topic in rising_sorted %}
@@ -297,21 +369,18 @@
                   <div><dt>全区间斜率 · 稳健性</dt><dd>{{ topic.trend.full_slope|signed(2) }}<small> pp/年</small></dd></div>
                   <div><dt>2025 年度平均概率</dt><dd>{{ topic.trend.end|fixed(2) }}<small>%</small></dd></div>
                 </dl>
-                <p class="rise-year">{{ yearly.recent_years[0] }} 年 {{ topic.trend['recent_values'][0]|fixed(2) }}% → {{ yearly.recent_years[-1] }} 年 {{ topic.trend['recent_values'][-1]|fixed(2) }}% · 近期 R²={{ topic.trend.recent_r2|fixed(3) }}；全区间斜率 R²={{ topic.trend.full_r2|fixed(3) }}</p>
               </div>
               {% endfor %}
             </div>
-            <div class="chart-box">{{ charts.topic_trend }}</div>
+            <div class="chart-box" id="chart-trend">{{ charts.topic_trend }}</div>
           </article>
 
-          <div class="reading">
+          <div class="reading compact-reading">
             <h4>演变解读</h4>
             <ul>
-              <li><strong>加速升温 · T3 {{ topics[2].name }}：</strong>年度平均概率从 2022 年低点 {{ topics[2].trend['values'][2]|fixed(2) }}% 连续三年升至 2025 年 {{ topics[2].trend.end|fixed(2) }}%，为 2025 年五主题最高；近期斜率 {{ topics[2].trend.recent_slope|signed(2) }} 个百分点/年（R²={{ topics[2].trend.recent_r2|fixed(3) }}），近期动能居首。全区间斜率 {{ topics[2].trend.full_slope|signed(2) }}（R²={{ topics[2].trend.full_r2|fixed(3) }}）受 2022 年低谷影响解释力较弱，说明升温主要集中在近三年。</li>
-              <li><strong>稳步升温 · T2 {{ topics[1].name }}：</strong>由 2020 年 {{ topics[1].trend.start|fixed(2) }}% 升至 2025 年 {{ topics[1].trend.end|fixed(2) }}%，五年净增 {{ topics[1].trend.net|signed(2) }} 个百分点；全区间斜率 {{ topics[1].trend.full_slope|signed(2) }}（R²={{ topics[1].trend.full_r2|fixed(3) }}），近期斜率 {{ topics[1].trend.recent_slope|signed(2) }}（R²={{ topics[1].trend.recent_r2|fixed(3) }}），是趋势最平稳的上升主题。</li>
-              <li><strong>存量基本盘回落 · T4 {{ topics[3].name }}：</strong>总体平均概率 {{ topics[3].trend.overall|fixed(2) }}% 仍居五主题之首，但由 2020 年 {{ topics[3].trend.start|fixed(2) }}% 降至 2025 年 {{ topics[3].trend.end|fixed(2) }}%（净变化 {{ topics[3].trend.net|signed(2) }} pp），全区间斜率 {{ topics[3].trend.full_slope|signed(2) }}、近期 {{ topics[3].trend.recent_slope|signed(2) }} 个百分点/年，持续回落但仍是最大存量议题。</li>
-              <li><strong>调整与收缩 · T1、T5：</strong>T1 {{ topics[0].name }}在 2023 年阶段高点 {{ topics[0].trend.peak_value|fixed(2) }}% 后波动下行，2025 年降至 {{ topics[0].trend.end|fixed(2) }}%（近期斜率 {{ topics[0].trend.recent_slope|signed(2) }}）；T5 {{ topics[4].name }}自 2021 年高点 {{ topics[4].trend.peak_value|fixed(2) }}% 回落至 {{ topics[4].trend.end|fixed(2) }}%（近期斜率 {{ topics[4].trend.recent_slope|signed(2) }}），近三年 R²={{ topics[4].trend.recent_r2|fixed(3) }}，回落趋势较明确。</li>
-              <li><strong>口径提醒：</strong>年度平均概率刻画的是<em>采集文本的主题分布</em>，受样本量（2025 年 45 篇）与文本结构影响，<em>不等同于政策资金投入、执行力度或真实社会影响</em>；趋势分析也不能替代因果推断。</li>
+              <li><strong>上升主线：</strong>T3 {{ topics[2].name }}自 2022 年低点连续三年升温，2025 年达到 31.70%，近期斜率 +8.76 pp/年且拟合度高（R²=0.992），是当前最明确的热点；T2 {{ topics[1].name }}全期与近期斜率均为正且波动较小，属于稳步升温。</li>
+              <li><strong>存量与收缩：</strong>T4 {{ topics[3].name }}总体规模仍最大（30.58%），但近期与全期斜率均为负，应视为存量基本盘；T5 自 2021 年高点回落，T1 在 2023 年阶段高点后波动下行，尤其 2025 年降至 3.16%，两者均审慎观察。</li>
+              <li><strong>口径提醒：</strong>年度强度刻画采集文本的主题分布，受年度样本量（2025 年 45 篇）与文本结构影响，不等同于财政投入、执行力度或真实社会影响，也不能作因果推断。</li>
             </ul>
           </div>
         </div>
@@ -322,10 +391,10 @@
         <header class="module-head">
           <p class="module-kicker"><span>模块五</span>创业赛道分析</p>
           <h2 id="tracks-title">哪些领域值得关注，对应什么机会？</h2>
-          <p class="module-lead">把研究结论推进一步：结合“当期热度水平 + 近期动能”研判关注优先级，再把主题关键词与年度趋势映射到可核验的政策条款，得到有政策依据的潜在创业机会。</p>
+          <p class="module-lead">结合“当期热度水平 × 近期动能”研判关注优先级，再把每条创业方向与具体政策条款一一对应，形成可回到原文核验的证据链。</p>
         </header>
         <div class="module-body">
-          <div class="method-callout judge-note"><strong>研判说明：</strong>主题名称、关注优先级与创业方向是组员3基于 LDA 关键词、年度趋势与政策原文作出的<strong>解读性研判</strong>，不是政策原文承诺，也不构成投资建议。热度回落不等于政策缺位；落地前需核验地方配套政策、市场准入与真实需求。</div>
+          <div class="method-callout judge-note"><strong>研判说明：</strong>主题名称、关注优先级与创业方向是组员3基于 LDA 关键词、年度趋势与政策原文作出的<strong>解读性研判</strong>，不是政策原文承诺，也不构成投资建议。落地前需核验地方配套政策、市场准入与真实需求。</div>
 
           <div class="table-block">
             <h3>关注领域研判：热度水平 × 近期动能</h3>
@@ -340,28 +409,26 @@
                     <td class="num">{{ topic.trend.end|fixed(2) }}%</td>
                     <td class="num {{ 'is-up' if topic.trend.recent_slope > 0 else 'is-down' }}">{{ topic.trend.recent_slope|signed(2) }} pp/年</td>
                     <td class="num {{ 'is-up' if topic.trend.full_slope > 0 else 'is-down' }}">{{ topic.trend.full_slope|signed(2) }} pp/年</td>
-                    <td><span class="attention-tag tone-{{ topic.story.tone }}">{{ topic.story.attention }}</span>{{ topic.story.attention_note }}</td>
+                    <td class="verdict-cell"><span class="attention-tag tone-{{ topic.story.tone }}">{{ topic.story.attention }}</span><span>{{ topic.story.attention_note }}</span></td>
                   </tr>
                   {% endfor %}
                 </tbody>
               </table>
             </div>
-            <p class="table-note">读数方法：优先关注“近期上升且全期同向”的主题；对高水平但下行的主题按存量基本盘看待；对持续收缩的领域保持审慎。热度研判只说明文本关注度的变化，不代表政策资金或市场规模的直接结论。</p>
+            <p class="table-note">读数方法：优先关注“近期上升且全期同向”的主题；对高水平但下行的主题按存量基本盘看待；对持续收缩的领域保持审慎。热度研判只说明文本关注度变化，不代表政策资金或市场规模的直接结论。</p>
           </div>
 
           <div class="opportunity-list">
             {% for topic in by_attention %}
-            <article class="opportunity tone-{{ topic.story.tone }}" style="--tc: {{ topic.color }}; --ti: {{ topic.ink }}; --tl: {{ topic.light }}; --ts: {{ topic.soft }};">
+            <article class="opportunity tone-{{ topic.story.tone }}" id="opportunity-t{{ topic.number }}" style="--tc: {{ topic.color }}; --ti: {{ topic.ink }}; --tl: {{ topic.light }}; --ts: {{ topic.soft }};">
               <header class="opp-head">
                 <div class="opp-main">
                   <p class="opp-top"><span class="opp-rank">{{ "%02d"|format(topic.attention_rank) }}</span><span class="opp-topic">Topic {{ topic.number }}</span><span class="attention-tag tone-{{ topic.story.tone }}">{{ topic.story.attention }}</span><span class="opp-trend-tag">{{ topic.story.trend_tag }}</span></p>
                   <h3>{{ topic.name }}</h3>
-                  <p class="opp-summary">{{ topic.summary }}</p>
                   <div class="opp-keywords"><span class="kw-label">代表关键词</span>{% for k in topic.keywords[:10] %}<span class="keyword">{{ k.word }}</span>{% endfor %}</div>
-                  <p class="opp-attention-note"><strong>为何{{ topic.story.attention }}：</strong>{{ topic.story.attention_note }}</p>
                 </div>
                 <div class="opp-signal">
-                  <div class="signal-head"><span>年度热度轨迹（2020—2025，%）</span><span>{{ "%02d"|format(topic.attention_rank) }} / {{ topics|length }}</span></div>
+                  <div class="signal-head"><span>年度强度轨迹（2020—2025，%）</span><span>{{ "%02d"|format(topic.attention_rank) }} / {{ topics|length }}</span></div>
                   <div class="signal-body">
                     <div class="spark-wrap">{{ charts["spark_" ~ topic.number] }}</div>
                     <dl class="signal-stats">
@@ -371,26 +438,28 @@
                       <div><dt>全区间斜率（pp/年）</dt><dd class="{{ 'is-up' if topic.trend.full_slope > 0 else 'is-down' }}">{{ topic.trend.full_slope|signed(2) }}</dd></div>
                     </dl>
                   </div>
-                  <p class="signal-verdict">{{ topic.story.verdict }}</p>
                 </div>
               </header>
-              <div class="opp-detail">
-                <div class="policy-col">
-                  <h4>对应政策依据 <small>农业农村部官网原文 · 点击可核验</small></h4>
-                  {% for b in topic.story.basis %}
-                  <div class="policy-item">
-                    <p class="policy-meta">{% if b.doc_number %}<span class="policy-no">{{ b.doc_number }}</span>{% endif %}<span class="policy-date">{{ b.publish_date }}</span></p>
-                    <a class="policy-link" href="{{ b.url }}" target="_blank" rel="noopener noreferrer" title="官方原文：{{ b.title }}"><span>{{ b.alias }}</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3L3.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    <blockquote>“{{ b.quote }}”</blockquote>
-                  </div>
-                  {% endfor %}
-                </div>
-                <div class="direction-col">
-                  <h4>可关注的创业机会 <small>基于政策条款的推断性方向，需做市场验证</small></h4>
+
+              <div class="evidence-section">
+                <div class="evidence-heading"><h4>创业方向 × 政策证据</h4><p>每条方向对应一份政策原文与条款引文；点击“查看原文证据”可在全文中定位并高亮引文。</p></div>
+                <div class="evidence-grid">
                   {% for d in topic.story.directions %}
-                  <div class="direction-item">
-                    <div class="direction-head"><span class="direction-idx">{{ loop.index }}</span><h5>{{ d.title }}</h5></div>
-                    <p>{{ d.desc }}</p>
+                  <div class="direction-evidence">
+                    <div class="direction-head"><span class="direction-idx">{{ loop.index }}</span><div><small>创业方向 {{ loop.index }}</small><h5>{{ d.title }}</h5></div></div>
+                    <p class="direction-desc">{{ d.desc }}</p>
+                    {% for e in d.evidence %}
+                    <div class="evidence-bind">
+                      <p class="evidence-label"><span>对应政策依据</span><a href="{{ e.url }}" target="_blank" rel="noopener noreferrer" title="打开农业农村部官网原文">官网原文 ↗</a></p>
+                      <p class="policy-meta">{% if e.doc_number %}<span class="policy-no">{{ e.doc_number }}</span>{% endif %}<span class="policy-date">{{ e.publish_date }}</span></p>
+                      <p class="evidence-source">{{ e.alias }}</p>
+                      <blockquote>“{{ e.quote }}”</blockquote>
+                      <div class="evidence-actions">
+                        <button type="button" class="evidence-btn js-open-policy" data-policy-id="{{ e.doc_id }}" data-quote="{{ e.quote }}">查看原文证据</button>
+                        <button type="button" class="text-btn js-search-policy" data-q="{{ e.title }}">在原文检索中查找</button>
+                      </div>
+                    </div>
+                    {% endfor %}
                   </div>
                   {% endfor %}
                 </div>
@@ -398,38 +467,78 @@
             </article>
             {% endfor %}
           </div>
-          <p class="footnote">说明：各赛道按“关注顺序”排列（先列近期上升主题，其余按 2025 年热度水平降序），与上方研判表一致。政策引文均经正文子串校验；点击政策名称可跳转农业农村部原文链接。</p>
+          <p class="footnote">说明：各赛道按关注顺序排列（先列近期上升主题，其余按 2025 年水平降序），与上方研判表一致。政策依据按 <code>doc_id</code> 绑定真实数据，引文均经正文连续子串校验；文号、日期、链接自动读取。</p>
+        </div>
+      </section>
+
+      <!-- ======================= 政策原文检索 ======================= -->
+      <section id="policy-search" class="module reveal" aria-labelledby="search-title">
+        <header class="module-head">
+          <p class="module-kicker"><span>工具</span>政策原文检索</p>
+          <h2 id="search-title">从关键词回到政策原文</h2>
+          <p class="module-lead">检索范围为清洗后的 {{ kpi.total_docs }} 篇农业农村部政策原文（标题、文号、正文）。全文检索关键词以空格分隔时按“同时包含”匹配；结果同时显示当前最终模型判定的主导主题与概率。</p>
+        </header>
+        <div class="module-body">
+          <div class="search-panel">
+            <form class="search-form" id="policySearchForm" role="search" autocomplete="off">
+              <label class="sr-only" for="policyQuery">检索关键词</label>
+              <input type="search" id="policyQuery" name="q" placeholder="输入关键词，例如：兽药 GMP、深远海养殖、秸秆、渔船、冷链" maxlength="80">
+              <label class="sr-only" for="policyTopic">限制主题</label>
+              <select id="policyTopic" name="topic">
+                <option value="all">全部主导主题</option>
+                {% for topic in topics %}<option value="{{ topic.id }}">T{{ topic.number }} {{ topic.name }}</option>{% endfor %}
+              </select>
+              <button type="submit" class="search-submit">检索原文</button>
+              <button type="button" class="search-reset" id="policySearchReset">重置</button>
+            </form>
+            <div class="search-suggestions"><span>快捷检索：</span><button type="button" class="suggest-chip" data-q="兽药">兽药</button><button type="button" class="suggest-chip" data-q="深远海养殖">深远海养殖</button><button type="button" class="suggest-chip" data-q="渔船">渔船</button><button type="button" class="suggest-chip" data-q="秸秆">秸秆</button><button type="button" class="suggest-chip" data-q="冷链">冷链</button><button type="button" class="suggest-chip" data-q="品牌">品牌</button></div>
+            <div class="search-status" id="policySearchStatus" role="status" aria-live="polite">正在加载政策索引…</div>
+            <div class="policy-results" id="policyResults"></div>
+          </div>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- ============================== 页脚 ============================== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <strong>农业政策文本挖掘分析平台</strong>
-        <p>农业政策文本主题挖掘与热点演变分析 · 课程设计项目<br>组员3（可视化与报告）· 研究叙事改版与数据口径复核</p>
+        <p>农业政策文本主题挖掘与热点演变分析 · 课程设计项目<br>组员3（可视化与报告）· 研究叙事改版与交互完善</p>
       </div>
       <div class="footer-col">
         <h5>数据与口径</h5>
         <ul>
           <li>样本：{{ overview.quality.raw_rows }} 篇农业农村部公开政策，{{ overview.quality.date_min }} 至 {{ overview.quality.date_max }}</li>
-          <li>文本：Jieba 分词 + 农业自定义词典 + 停用词过滤</li>
-          <li>模型：同一最终 LDA（K={{ kpi.selected_k }}）推断全部文档主题概率</li>
-          <li>趋势：近期动能 = 2023—2025 年度平均概率斜率，全区间斜率用于稳健性校验</li>
+          <li>模型：同一最终 LDA（K={{ kpi.selected_k }}）推断全部文档主题概率；年度强度、主导占比、演变长表与逐篇主导主题均据同一分布生成</li>
+          <li>趋势：近期动能 = 2023—2025 年度平均主题强度斜率，全区间斜率用于稳健性校验</li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>技术实现</h5>
         <p class="footer-tech">Python · Pandas · Jieba · Scikit-learn · Gensim LDA · pyecharts 2.1.0 · Flask</p>
-        <p class="footer-note">页面直接读取已保存的 CSV / JSON 结果，不重新训练模型；ECharts 资源本地化，可离线展示。全部图表与报告数值可在 README 的核对命令中复现。</p>
+        <p class="footer-note">页面直接读取已保存的 CSV / JSON 结果，不重新训练模型；ECharts 资源本地化。图表数据下载、原文检索与证据定位均在本地完成。</p>
       </div>
     </div>
     <div class="container footer-bottom"><span>© 2026 AgriPolicy Lab · 课程设计</span><span>数据来源：农业农村部官网 · 分析口径以课程设计报告为准</span></div>
   </footer>
 
+  <!-- 政策原文 / 证据定位对话框 -->
+  <div class="policy-modal" id="policyModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <header class="modal-head">
+        <div><p class="modal-kicker" id="modalKicker">政策原文</p><h3 id="modalTitle"></h3><p class="modal-meta" id="modalMeta"></p></div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="关闭原文窗口">×</button>
+      </header>
+      <div class="modal-evidence-note" id="modalEvidenceNote"></div>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-foot"><span id="modalChars"></span><a id="modalOfficial" href="#" target="_blank" rel="noopener noreferrer">访问农业农村部官网原文 ↗</a></footer>
+    </div>
+  </div>
+
   <a href="#top" class="to-top" id="toTop" aria-label="返回顶部"><svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M10 16V4M5 9l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <script type="application/json" id="dashboardData">{{ dashboard_json }}</script>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 </body>
 </html>

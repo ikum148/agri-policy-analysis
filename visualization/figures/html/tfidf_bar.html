@@ -6,17 +6,17 @@
 <title>TF-IDF 关键词 Top 30（横向柱状图） · 农业政策文本挖掘分析平台</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin:0; padding:32px 20px 48px; background:#f4f1e8; color:#1b2b26;
+  body { margin:0; padding:32px 20px 48px; background:#F5F4EF; color:#2F403A;
          font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; }
-  .shell { max-width:1080px; margin:0 auto; background:#fff; border:1px solid #e5ebe5;
-           border-radius:22px; padding:30px 32px 24px; box-shadow:0 18px 50px rgba(18,60,50,.07); }
-  .kicker { margin:0 0 6px; color:#a5721a; font-size:11px; font-weight:700; letter-spacing:.18em; }
-  h1 { margin:0 0 6px; font-size:24px; color:#123d32; letter-spacing:.01em; }
-  .sub { margin:0 0 14px; color:#6b7b74; font-size:13px; }
+  .shell { max-width:1080px; margin:0 auto; background:#fff; border:1px solid #DDE2DD; border-top:2px solid #1F5F55;
+           border-radius:2px; padding:30px 32px 24px; }
+  .kicker { margin:0 0 6px; color:#1F5F55; font-size:11px; font-weight:700; letter-spacing:.14em; }
+  h1 { margin:0 0 6px; font-size:24px; color:#2F403A; letter-spacing:.01em; }
+  .sub { margin:0 0 14px; color:#687873; font-size:13px; line-height:1.7; }
   .chart { width:100%; }
-  .foot { margin-top:14px; padding-top:12px; border-top:1px dashed #e1e9e1; color:#8a9891; font-size:12px; }
-  .foot a { color:#1b6b58; text-decoration:none; }
-  @media (max-width:640px) { body { padding:14px 10px; } .shell { padding:20px 14px; border-radius:16px; } h1 { font-size:20px; } }
+  .foot { margin-top:14px; padding-top:12px; border-top:1px solid #DDE2DD; color:#687873; font-size:12px; }
+  .foot a { color:#1F5F55; text-decoration:none; }
+  @media (max-width:640px) { body { padding:14px 10px; } .shell { padding:20px 14px; } h1 { font-size:20px; } }
 </style>
 <!-- 离线加载本地 ECharts 内核与词云扩展：先于 pyecharts 生成的图表脚本执行 -->
 <script src="../../../app/assets/vendor/echarts.min.js"></script>
@@ -27,11 +27,11 @@
   <p class="kicker">AGRIPOLICY INTELLIGENCE · PYECHARTS</p>
   <h1>TF-IDF 关键词 Top 30（横向柱状图）</h1>
   <p class="sub">全局平均 TF-IDF 权重 Top 30；权重越高，词语对区分政策文本越有意义。</p>
-  <div class="chart"><div id="37e49c7aaea4431a837e13037755026e" class="chart-container" style="width:100%; height:584px; "></div>
+  <div class="chart"><div id="ebc93aa4bda24638a4d851160c341ec1" class="chart-container" style="width:100%; height:584px; "></div>
     <script>
-        var chart_37e49c7aaea4431a837e13037755026e = echarts.init(
-            document.getElementById('37e49c7aaea4431a837e13037755026e'), 'white', {renderer: 'canvas', locale: 'ZH'});
-        var option_37e49c7aaea4431a837e13037755026e = {
+        var chart_ebc93aa4bda24638a4d851160c341ec1 = echarts.init(
+            document.getElementById('ebc93aa4bda24638a4d851160c341ec1'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_ebc93aa4bda24638a4d851160c341ec1 = {
     "backgroundColor": "transparent",
     "animation": true,
     "animationThreshold": 2000,
@@ -1080,9 +1080,9 @@
         "containLabel": true
     }
 };
-        chart_37e49c7aaea4431a837e13037755026e.setOption(option_37e49c7aaea4431a837e13037755026e);
+        chart_ebc93aa4bda24638a4d851160c341ec1.setOption(option_ebc93aa4bda24638a4d851160c341ec1);
             window.addEventListener('resize', function(){
-                chart_37e49c7aaea4431a837e13037755026e.resize();
+                chart_ebc93aa4bda24638a4d851160c341ec1.resize();
             })
     </script></div>
   <p class="foot">数据来源：农业农村部官网公开政策文本（2020—2025，295 篇） · 图表由农业政策文本挖掘分析平台（Flask + pyecharts）的同一套构建器直接导出，不重新训练模型。</p>

@@ -27,9 +27,9 @@ TOPIC_STORIES: dict[str, dict[str, Any]] = {
     "Topic 1": {
         "tone": "cool",
         "attention": "审慎观察",
-        "attention_note": "长期议题仍在，但近期文本热度明显收缩，宜跟踪政策落地而非追短期热度。",
+        "attention_note": "长期议题仍在，但 2025 年文本热度明显收缩",
         "trend_tag": "波动收缩 · 2025 年明显回落",
-        "verdict": "年度平均概率在 2023 年达到阶段高点 19.54% 后回落，2025 年仅 3.16%；全期斜率 -1.14 个百分点/年（R²=0.133）解释力有限，更适合视为波动调整。",
+        "verdict": "波动下行：2023 年阶段高点 19.54% 后回落，2025 年仅 3.16%。",
         "directions": [
             {
                 "title": "深远海养殖装备与智慧渔业技术服务",
@@ -58,9 +58,9 @@ TOPIC_STORIES: dict[str, dict[str, Any]] = {
     "Topic 2": {
         "tone": "up",
         "attention": "持续关注",
-        "attention_note": "水平与动能双高：2025 年年度平均概率 23.21%，为六年来最高；全期、近期斜率均为正。",
+        "attention_note": "水平与动能均处前列，上升趋势最平稳",
         "trend_tag": "稳步升温 · 上升最快 No.2",
-        "verdict": "年度平均概率由 2020 年 13.15% 升至 2025 年 23.21%，五年净增 10.06 个百分点；近期斜率 +2.55 个百分点/年（R²=0.891），是上升趋势最平稳的主题。",
+        "verdict": "稳步升温：2020→2025 从 13.15% 升至 23.21%，近期与全期斜率均为正。",
         "directions": [
             {
                 "title": "智慧渔政与渔船动态监管技术服务",
@@ -89,9 +89,9 @@ TOPIC_STORIES: dict[str, dict[str, Any]] = {
     "Topic 3": {
         "tone": "hot",
         "attention": "优先关注",
-        "attention_note": "近期动能与当期水平均居首：2025 年 31.70% 为五年最高值，近期斜率 +8.76 个百分点/年，且拟合优度 R²=0.992。",
+        "attention_note": "近期动能与当期水平均居首，升温加速",
         "trend_tag": "加速升温 · 上升最快 No.1",
-        "verdict": "年度平均概率由 2022 年低点 9.94% 连续三年升至 2025 年 31.70%，近期斜率 +8.76 个百分点/年；全期斜率 +2.23（R²=0.310），升温主要集中在近三年。",
+        "verdict": "加速升温：2022 年低点 9.94% 后连续三年上升，2025 年达 31.70%。",
         "directions": [
             {
                 "title": "兽药 GMP 合规咨询与质量控制服务",
@@ -120,9 +120,9 @@ TOPIC_STORIES: dict[str, dict[str, Any]] = {
     "Topic 4": {
         "tone": "base",
         "attention": "存量关注",
-        "attention_note": "规模仍是基本盘：2020—2025 年总体平均概率 30.58% 居五主题之首，但近期斜率 -1.20 个百分点/年，处于持续回落通道。",
+        "attention_note": "总体规模最大，但处于持续回落通道",
         "trend_tag": "规模领先 · 持续回落",
-        "verdict": "总体平均概率 30.58% 仍为五主题最高，但年度值由 2020 年 37.09% 降至 2025 年 26.05%，全期与近期斜率分别为 -1.96、-1.20 个百分点/年，呈持续回落。",
+        "verdict": "存量回落：仍为最大议题（总体 30.58%），但 2025 年降至 26.05%。",
         "directions": [
             {
                 "title": "农业品牌培育与数字营销服务",
@@ -151,9 +151,9 @@ TOPIC_STORIES: dict[str, dict[str, Any]] = {
     "Topic 5": {
         "tone": "cool",
         "attention": "审慎观察",
-        "attention_note": "体系性支撑议题仍在，但热度自 2021 年高点 23.37% 回落至 2025 年 15.88%，近期斜率 -1.91 个百分点/年，机会更偏稳健的存量服务。",
+        "attention_note": "自 2021 年高点回落，近期动能偏弱",
         "trend_tag": "高位回落 · 温和降温",
-        "verdict": "年度平均概率由 2021 年高点 23.37% 回落至 2025 年 15.88%，近期斜率 -1.91 个百分点/年；2020→2025 净变化 -1.35 个百分点，属于高位后的温和降温。",
+        "verdict": "温和降温：2021 年高点 23.37% 后回落，2025 年为 15.88%。",
         "directions": [
             {
                 "title": "新型经营主体辅导与规范化代运营服务",
@@ -208,7 +208,12 @@ def load_topic_stories() -> dict[str, dict[str, Any]]:
                     "url": str(row["url"]),
                 }
             )
-        stories[topic_id] = {**story, "basis": enriched_basis, "id": topic_id}
+        basis_by_id = {b["doc_id"]: b for b in enriched_basis}
+        directions = []
+        for direction in story["directions"]:
+            evidence = [basis_by_id[doc_id] for doc_id in direction.get("basis_ids", []) if doc_id in basis_by_id]
+            directions.append({**direction, "evidence": evidence})
+        stories[topic_id] = {**story, "basis": enriched_basis, "directions": directions, "id": topic_id}
     return stories
 
 

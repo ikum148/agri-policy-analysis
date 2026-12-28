@@ -155,7 +155,7 @@ def length_histogram(overall: dict[str, Any]) -> Bar:
             )
         )
     bar.add_yaxis("政策文本数量", items, bar_width="52%", category_gap="34%", color="#7FA79D", z=3)
-    formatter = r"""function(params){var p=params[0];var share=(p.value/__TOTAL__*100).toFixed(1);return p.axisValue+' 字<br/>政策文本数量：<b>'+p.value+'</b> 篇（占 '+share+'%）';}""".replace("__TOTAL__", str(total))
+    formatter = r"""function(params){var p=params[0];return p.axisValue+' 字<br/>政策文本数量：<b>'+p.value+'</b> 篇';}"""
     bar.set_global_opts(
         tooltip_opts=opts.TooltipOpts(
             trigger="axis", axis_pointer_type="shadow", background_color="#1F2D2A", border_width=0,
@@ -367,7 +367,7 @@ def model_evaluation_chart(lda: dict[str, Any]) -> Bar:
     return _grid(bar, left=64, right=68, top=58, bottom=54)
 
 
-def topic_keyword_bar(topic: dict[str, Any], top_n: int = 10, height: str = "264px") -> Bar:
+def topic_keyword_bar(topic: dict[str, Any], top_n: int = 15, height: str = "368px") -> Bar:
     rows = [{"rank": rank, "word": k["word"], "value": k["weight"]} for rank, k in enumerate(topic["keywords"][:top_n], start=1)]
     color, ink = topic["color"], topic["ink"]
     return _horizontal_rank_bar(
@@ -384,22 +384,29 @@ def topic_keyword_bar(topic: dict[str, Any], top_n: int = 10, height: str = "264
 # ===========================================================================
 # 模块四：年度主题演变
 # ===========================================================================
-def topic_heatmap(yearly: dict[str, Any], height: str = "360px") -> HeatMap:
+def topic_heatmap(yearly: dict[str, Any], height: str = "380px", metric: str = "strength") -> HeatMap:
     years = [str(y) for y in yearly["years"]]
-    trends = yearly["trend_by_id"]
+    if metric == "share":
+        source = yearly["dominant_share_pct"]
+        series_name = "年度主导文档占比"
+        metric_text = "年度主导主题占比"
+    else:
+        source = yearly["strength_pct"]
+        series_name = "年度平均主题概率"
+        metric_text = "年度平均主题概率"
     y_labels = [f"T{m['number']} {m['short_name']}" for m in TOPIC_META]
     full_names = [m["name"] for m in TOPIC_META]
     data = []
     max_value = 0.0
     for xi, year in enumerate(yearly["years"]):
         for yi, meta in enumerate(TOPIC_META):
-            value = round(trends[meta["id"]]["values"][xi], 2)
+            value = round(source[meta["id"]][xi], 2)
             max_value = max(max_value, value)
             data.append([xi, yi, value])
     heat = HeatMap(init_opts=_init(height))
     heat.add_xaxis(years)
     heat.add_yaxis(
-        series_name="年度平均主题概率", yaxis_data=y_labels, value=data,
+        series_name=series_name, yaxis_data=y_labels, value=data,
         label_opts=opts.LabelOpts(
             is_show=True, position="inside",
             formatter=JsCode("function(p){return Number(p.value[2]).toFixed(1)+'%';}"),
@@ -408,7 +415,9 @@ def topic_heatmap(yearly: dict[str, Any], height: str = "360px") -> HeatMap:
         itemstyle_opts=opts.ItemStyleOpts(border_color="#FFFFFF", border_width=3, border_radius=0),
     )
     tooltip_js = (
-        "function(p){var ys=" + repr(years) + ";var names=" + repr(full_names) + r""";var d=p.value;return '<b>'+ys[d[0]]+' 年 · '+names[d[1]]+'</b><br/>年度平均主题概率：'+Number(d[2]).toFixed(2)+'%';}"""
+        "function(p){var ys=" + repr(years) + ";var names=" + repr(full_names)
+        + ";var d=p.value;return '<b>'+ys[d[0]]+' 年 · '+names[d[1]]+'</b><br/>"
+        + metric_text + "：'+Number(d[2]).toFixed(2)+'%';}"
     )
     heat.set_global_opts(
         tooltip_opts=opts.TooltipOpts(
@@ -451,7 +460,7 @@ def _trend_label(topic_id: str, rising: bool) -> str:
     return names[topic_id] + ("（升）" if rising else "（参照）")
 
 
-def topic_trend_line(yearly: dict[str, Any], height: str = "396px") -> Line:
+def topic_trend_line(yearly: dict[str, Any], height: str = "432px") -> Line:
     years = [str(y) for y in yearly["years"]]
     rising_ids = yearly["rising_ids"]
     trends = yearly["trend_by_id"]
@@ -499,7 +508,27 @@ def topic_trend_line(yearly: dict[str, Any], height: str = "396px") -> Line:
             formatter=JsCode("function(v){return v+'%';}"),
         ),
     )
-    return _grid(line, left=68, right=38, top=70, bottom=36)
+    line.set_global_opts(
+        datazoom_opts=[
+            opts.DataZoomOpts(type_="slider", xaxis_index=0, range_start=0, range_end=100, pos_bottom="6px", height=18, is_show_detail=True),
+            opts.DataZoomOpts(type_="inside", xaxis_index=0, range_start=0, range_end=100, is_zoom_on_mouse_wheel=True),
+        ]
+    )
+    # 时间轴滑块与整体学术配色统一（ECharts dataZoom 原生默认蓝色）
+    for dz in line.options.get("dataZoom", []):
+        if dz.get("type") == "slider":
+            dz.opts.update(
+                {
+                    "borderColor": "#C9D1CC",
+                    "backgroundColor": "#F4F5F1",
+                    "fillerColor": "rgba(31,95,85,0.14)",
+                    "handleStyle": {"color": "#1F5F55", "borderColor": "#1F5F55"},
+                    "moveHandleStyle": {"color": "#1F5F55"},
+                    "textStyle": {"color": "#687873", "fontFamily": FONT_FAMILY, "fontSize": 10.5},
+                    "brushSelect": False,
+                }
+            )
+    return _grid(line, left=68, right=38, top=70, bottom=62)
 
 
 def topic_sparkline(values: list[float], color: str, year_labels: list[str], height: str = "68px", width: str = "180px") -> Line:
@@ -548,6 +577,7 @@ def build_charts(data: dict[str, Any]) -> dict[str, Any]:
     for topic in data["lda"]["topics"]:
         charts[f"topic_{topic['number']}"] = topic_keyword_bar(topic)
     charts["topic_heatmap"] = topic_heatmap(data["yearly"])
+    charts["topic_share_heatmap"] = topic_heatmap(data["yearly"], metric="share")
     charts["topic_trend"] = topic_trend_line(data["yearly"])
     for topic in data["lda"]["topics"]:
         trend = data["yearly"]["trend_by_id"][topic["id"]]

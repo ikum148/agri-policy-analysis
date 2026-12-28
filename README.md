@@ -26,7 +26,7 @@ python app/app.py
 - 只读数据接口：`GET /api/summary`（含年度主题均值、近期斜率、全期斜率、实验与稳定性数据）；健康检查：`GET /healthz`。
 
 ```bash
-# 导出 18 个可离线打开的独立 pyecharts 图表 HTML -> visualization/figures/html/
+# 导出 19 个可离线打开的独立 pyecharts 图表 HTML -> visualization/figures/html/
 python visualization/generate_charts.py
 
 # 命令行核对指标并重写派生年度结果 data/results/yearly_evolution.csv、topic_evolution_summary.csv
@@ -37,6 +37,9 @@ PYTHONPATH=. python app/content.py
 
 # 按当前分词快照重新训练 LDA 候选实验与最终 K=5 模型（约 2 分钟，单进程）
 python analysis/rebuild_current_results.py
+
+# 用主题热度演变分析程序，从当前最终模型 doc_topic_distribution.csv 重新生成四张演变表
+python analysis/topic_evolution.py
 ```
 
 ---
@@ -54,25 +57,27 @@ python analysis/rebuild_current_results.py
 | --- | --- | --- | --- |
 | ① | 模块一：数据概况 | 我们收集了什么数据？ | 年度文本数量柱状图、文本长度直方图、数据解读 |
 | ② | 模块二：文本特征分析 | 政策文本主要关注什么？ | 高频词 Top30、词云 Top100、TF-IDF Top30、排名迁移对照表、关键词发现 |
-| ③ | 模块三：LDA 主题建模 | LDA 识别出了哪些主题？ | 候选 K 的 Coherence–Perplexity 双轴图、K=5 选择依据、五主题关键词权重图 |
-| ④ | 模块四：年度主题演变 | 这些主题如何随时间变化？ | 年度平均概率热力图、近期上升最快两主题折线、口径说明、演变解读 |
-| ⑤ | 模块五（上）：关注领域研判 | 哪些领域值得关注？ | “2025 年水平 × 近期动能”研判表：优先/持续/存量/审慎观察 |
-| ⑥ | 模块五（下）：创业机会 | 对应什么创业机会？ | 5 个主题条目的关键词、热度轨迹、两条真实政策依据、两个潜在方向的完整证据链 |
+| ③ | 模块三：LDA 主题建模 | LDA 识别出了哪些主题？ | 候选 K 评价、K=5 选择依据；**主题点击切换工作台**：Top15 关键词权重图、主题解释、年度切片、高概率代表文档 |
+| ④ | 模块四：年度主题演变 | 这些主题如何随时间变化？ | 年度强度/主导文档占比**双视图热力图**、带 **DataZoom 时间轴**的近期上升主题折线、口径说明与精简解读 |
+| ⑤ | 模块五：关注领域研判 | 哪些领域值得关注？ | “2025 年水平 × 近期动能”研判表；每个创业方向绑定对应政策依据与引文，可**在原文全文中定位高亮证据** |
+| ⑥ | 交互工具 | 数据能否筛选、下载、回到原文？ | **全局年份筛选**（图表高亮/直方图重算/年度切片/趋势缩放/检索联动）、**每图数据 CSV 下载**、**政策原文全文检索**与证据定位对话框 |
 
 配套报告截图（均为最终页面实际渲染捕获，1440 宽）：
 
 | 文件 | 内容 |
 | --- | --- |
-| [01_platform_overview.png](reports/figures/01_platform_overview.png) | 标题、研究问题、核心指标、六步研究路径 |
+| [01_platform_overview.png](reports/figures/01_platform_overview.png) | 标题、研究问题、核心指标、六步研究路径、年份筛选条 |
 | [02_data_overview.png](reports/figures/02_data_overview.png) | 模块一：年度数量与文本长度 |
 | [03_word_frequency_cloud.png](reports/figures/03_word_frequency_cloud.png) | 模块二：高频词柱状图与词云 |
 | [04_tfidf_analysis.png](reports/figures/04_tfidf_analysis.png) | 模块二：TF-IDF 排名图与方法对照 |
 | [05_model_evaluation.png](reports/figures/05_model_evaluation.png) | 模块三：模型评价与 K=5 选择依据 |
-| [06_topic_keywords.png](reports/figures/06_topic_keywords.png) | 模块三：五个主题关键词及权重 |
-| [07_annual_topic_heatmap.png](reports/figures/07_annual_topic_heatmap.png) | 模块四：年度主题热力图 |
-| [08_annual_topic_trends.png](reports/figures/08_annual_topic_trends.png) | 模块四：近期上升最快主题、计算口径与演变解读 |
+| [06_topic_keywords.png](reports/figures/06_topic_keywords.png) | 模块三：点击切换式主题工作台（Top15 关键词、年度切片、代表文档） |
+| [07_annual_topic_heatmap.png](reports/figures/07_annual_topic_heatmap.png) | 模块四：年度主题强度热力图与指标切换；另有 [主导文档占比视图](reports/figures/11_topic_share_heatmap.png) |
+| [08_annual_topic_trends.png](reports/figures/08_annual_topic_trends.png) | 模块四：近期上升最快主题、时间轴 DataZoom、计算口径与精简解读 |
 | [09_attention_priorities.png](reports/figures/09_attention_priorities.png) | 模块五：关注领域研判表 |
-| [10_opportunity_regulatory_quality.png](reports/figures/10_opportunity_regulatory_quality.png) | 模块五：优先关注主题的完整机会条目示例 |
+| [10_opportunity_regulatory_quality.png](reports/figures/10_opportunity_regulatory_quality.png) | 模块五：每条创业方向绑定政策条款的证据卡片 |
+| [12_policy_evidence_located.png](reports/figures/12_policy_evidence_located.png) | 证据定位：原文对话框内高亮对应条款，附主导主题与概率 |
+| [13_policy_search.png](reports/figures/13_policy_search.png) | 政策原文检索：关键词高亮、年份/主题过滤、命中数与元数据 |
 
 ---
 
@@ -175,7 +180,8 @@ agri-policy-analysis/
 │   └── assets/vendor/              # ECharts 5.5.1、echarts-wordcloud 2.1.0 与说明
 ├── analysis/
 │   ├── tokenizer.py word_frequency.py tfidf.py lda_model.py model_evaluation.py
-│   └── rebuild_current_results.py  # 新增：按当前分词快照一键重训/重写 LDA 结果
+│   ├── rebuild_current_results.py  # 按当前分词快照一键重训/重写 LDA 结果
+│   └── topic_evolution.py          # 主题热度演变分析程序：生成年度强度/主导占比/长表/逐篇主导主题四表
 ├── experiments/
 │   ├── lda_experiments.csv         # 已重训：K=5–10 指标
 │   └── lda_stability_check.csv     # 新增：K=5/8 四种子稳健性检查（保留 4 位小数）
@@ -186,14 +192,18 @@ agri-policy-analysis/
 │   └── results/
 │       ├── word_frequency.csv、yearly_word_frequency.csv、tfidf_keywords.csv、doc_tfidf_keywords.csv  # 已重算
 │       ├── lda_topics.json、doc_topic_distribution.csv   # 已按当前分词重训
-│       ├── yearly_evolution.csv          # 年度平均主题概率（%）
+│       ├── yearly_topic_strength.csv     # 年度主题强度表（每年5主题平均概率，0–1）
+│       ├── yearly_topic_share.csv        # 年度主导主题占比表（每年各主题主导文档占比）
+│       ├── topic_evolution.csv           # 主题演变长表：year/topic/avg_strength/doc_count/doc_share
+│       ├── doc_dominant_topic.csv        # 每篇文档主导主题及对应概率（295行）
+│       ├── yearly_evolution.csv          # 年度平均主题概率（%，展示层兼容派生）
 │       └── topic_evolution_summary.csv   # 全期/近期斜率、R²、净变化、峰谷等
 ├── visualization/
 │   ├── config.py                   # 统一字体、低饱和色板、五个主题元数据
-│   ├── charts.py                   # 18 个 pyecharts 图表（扁平统一风格）
+│   ├── charts.py                   # 19 个 pyecharts 图表（含主导占比热力图与 DataZoom 时间轴）
 │   ├── data_loader.py              # 只读数据服务、近期动能口径、派生 CSV
 │   ├── generate_charts.py          # 导出离线独立图表 HTML
-│   └── figures/html/               # 18 个独立交互图表
+│   └── figures/html/               # 19 个独立交互图表
 └── reports/
     ├── report.md                   # 课程设计报告阶段稿（已同步新结果与口径）
     ├── day2_day3_delivery_notes.md # 本轮修改与交接说明
@@ -204,11 +214,27 @@ agri-policy-analysis/
 
 ---
 
-## 验证记录（2026-12-26 第二轮修订后）
+## 验证记录（2026-12-28 第五天交互完善后）
 
-- `python -m visualization.data_loader` 正常：KPI 295 篇 / 2020—2025 / 5 主题；K=5 Coherence 0.523074、Perplexity 174.14；近期上升主题 `['Topic 3','Topic 2']`；每年 5 主题平均概率和为 100%。
-- 页面 19 段内联脚本（1 段初始化 + 18 段图表）全部通过 Node `--check`。
-- 无头 Chromium 159，桌面 1440×1000：18 个 ECharts 实例 / 18 个 canvas 全部渲染（含词云），控制台 0 异常；逐个触发 18 个图表 tooltip，均返回正确中文数值、0 异常。
-- 移动端 390×844：页面宽度无横向溢出，18 个图表仍正常渲染，控制台 0 异常；宽研判表在自身容器内横向滚动，不撑破页面。
-- `app/content.py`：五主题 × 两依据 = 10 条引文全部在对应政策正文中逐字校验通过；每条机会的 doc_id、文号、日期、链接均来自 cleaned 数据。
-- 报告截图 01–10 全部由最终运行页面实际捕获；独立导出的 18 个 HTML 可本地离线打开（词云、模型评价均验证无异常）。
+**数据一致性（重生成四表后重新审计）：**
+
+- raw / cleaned / tokenized 均 295 行、id 一一对应；全局词频 Top30、年度词频 120 行与当前分词重算一致；TF-IDF Top30 词表顺序一致、权重误差 ~9×10⁻¹⁷。
+- 当前 [doc_topic_distribution.csv](data/results/doc_topic_distribution.csv) 295 行、id/年份对应，每行五主题概率和误差 ≤2×10⁻⁶；[yearly_evolution.csv](data/results/yearly_evolution.csv) 与复算最大差 4.67×10⁻⁵ pp（仅舍入）；`topic_evolution_summary.csv` 全期/近期斜率逐项复算一致。
+- 用 [analysis/topic_evolution.py](analysis/topic_evolution.py) 根据当前最终 K=5 分布重生成四表后：
+  - 年度强度 vs 当前均值最大绝对差 **4.67×10⁻⁷**；年度主导占比 vs 当前逐篇 argmax 分组最大绝对差 **4.44×10⁻⁷**；
+  - 长表 30 行，与年度强度/占比表逐项完全一致；每年强度、占比之和为 100%（舍入内）；主导文档数每年合计 **50/50/50/50/50/45**；
+  - `doc_dominant_topic.csv` 295 行，与当前 `doc_topic_distribution.csv` 逐篇 argmax **0 篇不一致**，主导概率最大差 **0.0**。
+- `app/content.py`：五主题 × 两依据 = 10 条引文全部在对应政策正文中逐字校验通过；每条创业方向均绑定到其对应政策依据，证据定位只在当前收录原文内高亮命中片段。
+
+**页面与交互：**
+
+- `python -m visualization.data_loader` 正常：KPI 295 篇 / 2020—2025 / 5 主题；K=5 Coherence 0.523074、Perplexity 174.14；近期上升主题 `['Topic 3','Topic 2']`。
+- 页面 20 段内联脚本（1 段文档初始化 + 19 段图表）与 [dashboard.js](app/static/js/dashboard.js) 全部通过 Node `--check`；19 个 ECharts 实例 / 19 个 canvas 均创建，浏览器控制台 0 异常。
+- **主题点击切换**：点击 T1/T5 等按钮后仅对应面板可见，关键词图 canvas 宽 >0，年度切片随主题更新；支持方向键、Home、End 键盘切换。
+- **年份筛选**：点击 2024 后年度柱状图高亮该年、直方图重算为 2024 年 50 篇分布（均值/中位数/极值同步）、主题年度切片显示当年强度与主导占比、热力图仅高亮所选年份、折线 DataZoom 联动到该邻近年份，下载链接与政策检索添加 year 参数；恢复全部年份后图表还原。
+- **年度演变图**：热力图可在“平均主题强度 / 主导文档占比”间切换，均正常绘制；折线图含 slider + inside 两个 DataZoom，时间轴可见，拖动/年度联动均生效。
+- **证据关联**：点击 T3 证据“查看原文证据”打开对话框，标题、主导主题/概率、文号、日期、官网链接完整；原文中对应条款被高亮且自动滚动至可见区域（长文 id=180 定位滚动 249px 验证通过）。
+- **政策原文检索**：空查询显示就绪提示；`兽药` + 2021 年命中 9 篇、标题/摘要关键词高亮；`深远海养殖` 命中 13 篇；不存在词返回 0 与调整提示；点击标题/查看原文打开对话框；证据卡“在原文检索中查找”会重置为全部年份并检索到对应政策。
+- **图表数据下载**：12 个下载入口对应 CSV 接口，年度/长度/主题关键词/热度/占比/趋势等返回 200，带 BOM 与附件名，筛选后的年份/主题参数生效。
+- 移动端 390×844：页面 `scrollWidth=390` 无横向溢出、控制台 0 异常；主题标签可横向滑动并自动居中当前主题，关键词图、证据卡、检索与全屏高亮对话框均可用。
+- 报告截图在 [reports/figures/](reports/figures/) 由最终页面实际捕获；独立导出的 19 个 HTML 位于 `visualization/figures/html/`。
